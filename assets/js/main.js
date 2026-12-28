@@ -1,0 +1,251 @@
+(() => {
+  const header = document.querySelector(".site-header");
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const nav = document.getElementById("site-nav");
+  const toggle = document.querySelector(".nav-toggle");
+  if (nav && toggle) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  const slider = document.querySelector("[data-slider]");
+  if (slider) {
+    const slides = [...slider.querySelectorAll(".hero-slide")];
+    const dots = [...slider.querySelectorAll("[data-dot]")];
+    const countEl = slider.querySelector("[data-count]");
+    const prevBtn = slider.querySelector("[data-prev]");
+    const nextBtn = slider.querySelector("[data-next]");
+    let index = 0;
+    let timer;
+
+    const pad = (n) => String(n).padStart(2, "0");
+    const show = (i) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => s.classList.toggle("is-active", n === index));
+      dots.forEach((d, n) => d.classList.toggle("is-active", n === index));
+      if (countEl) {
+        countEl.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
+      }
+      restart();
+    };
+    const next = () => show(index + 1);
+    const prev = () => show(index - 1);
+    const restart = () => {
+      clearInterval(timer);
+      if (slides.length > 1) {
+        timer = setInterval(next, 6500);
+      }
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => show(Number(dot.dataset.dot)));
+    });
+    nextBtn?.addEventListener("click", next);
+    prevBtn?.addEventListener("click", prev);
+
+    slider.addEventListener("mouseenter", () => clearInterval(timer));
+    slider.addEventListener("mouseleave", restart);
+
+    let startX = 0;
+    slider.addEventListener("touchstart", (e) => {
+      startX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    slider.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) < 40) return;
+      const rtl = document.documentElement.dir === "rtl";
+      if (dx > 0) {
+        rtl ? next() : prev();
+      } else {
+        rtl ? prev() : next();
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        document.documentElement.dir === "rtl" ? next() : prev();
+      }
+      if (e.key === "ArrowRight") {
+        document.documentElement.dir === "rtl" ? prev() : next();
+      }
+    });
+
+    restart();
+  }
+
+  const lightbox = document.getElementById("lightbox");
+  if (lightbox) {
+    const img = lightbox.querySelector("img");
+    const closeBtn = lightbox.querySelector(".lightbox-close");
+    document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        img.src = btn.getAttribute("data-lightbox");
+        img.alt = btn.getAttribute("aria-label") || "";
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+      });
+    });
+    const close = () => {
+      lightbox.hidden = true;
+      img.src = "";
+      document.body.style.overflow = "";
+    };
+    closeBtn?.addEventListener("click", close);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lightbox.hidden) close();
+    });
+  }
+
+  const escapeHtml = (value) =>
+    String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const readBranches = (mapEl) => {
+    try {
+      return JSON.parse(mapEl.dataset.branches || "[]");
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const createMap = (mapEl) => {
+    if (!mapEl || !window.L) return null;
+    const fallbackLat = Number(mapEl.dataset.lat || 26.4055718);
+    const fallbackLng = Number(mapEl.dataset.lng || 43.9034549);
+    const map = L.map(mapEl, { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap",
+      maxZoom: 19,
+    }).addTo(map);
+    const refresh = () => map.invalidateSize();
+    setTimeout(refresh, 80);
+    setTimeout(refresh, 320);
+    if (window.ResizeObserver) {
+      new ResizeObserver(refresh).observe(mapEl);
+    }
+    return { map, fallbackLat, fallbackLng, markers: new Map() };
+  };
+
+  const fitMap = (state, points) => {
+    if (!state) return;
+    state.map.invalidateSize();
+    if (points.length === 1) {
+      state.map.setView(points[0], 15);
+    } else if (points.length) {
+      state.map.fitBounds(points, { padding: [40, 40], maxZoom: 12 });
+    } else {
+      state.map.setView([state.fallbackLat, state.fallbackLng], 6);
+    }
+    setTimeout(() => state.map.invalidateSize(), 120);
+    setTimeout(() => state.map.invalidateSize(), 360);
+  };
+
+  const popupHtml = (b) =>
+    `<strong>${escapeHtml(b.name)}</strong><br>${escapeHtml(b.address || "")}${
+      b.brand ? "<br>" + escapeHtml(b.brand) : ""
+    }${b.phone ? "<br>" + escapeHtml(b.phone) : ""}`;
+
+  const locationMapEl = document.getElementById("location-map");
+  const locationState = createMap(locationMapEl);
+  if (locationState) {
+    const points = [];
+    readBranches(locationMapEl).forEach((b) => {
+      if (!b.lat && !b.lng) return;
+      const marker = L.marker([b.lat, b.lng]).addTo(locationState.map);
+      marker.bindPopup(popupHtml(b));
+      points.push([b.lat, b.lng]);
+    });
+    fitMap(locationState, points);
+  }
+
+  const branchesMapEl = document.getElementById("branches-map");
+  const branchesState = createMap(branchesMapEl);
+  const branchItems = [...document.querySelectorAll("[data-branch-id]")];
+  const countEl = document.querySelector("[data-branch-count]");
+  const emptyEl = document.querySelector("[data-branch-empty]");
+  const filterBtns = [...document.querySelectorAll(".branch-filter")];
+
+  const renderBranchMarkers = (region) => {
+    if (!branchesState) return;
+    branchesState.map.closePopup();
+    branchesState.markers.forEach((marker) => branchesState.map.removeLayer(marker));
+    branchesState.markers.clear();
+    const points = [];
+    readBranches(branchesMapEl).forEach((b) => {
+      if (region && b.region !== region) return;
+      if (!b.lat && !b.lng) return;
+      const marker = L.marker([b.lat, b.lng]).addTo(branchesState.map);
+      marker.bindPopup(popupHtml(b));
+      branchesState.markers.set(Number(b.id), marker);
+      points.push([b.lat, b.lng]);
+    });
+    fitMap(branchesState, points);
+  };
+
+  const applyRegionFilter = (region) => {
+    let visible = 0;
+    branchItems.forEach((item) => {
+      const match = !region || item.dataset.region === region;
+      item.hidden = !match;
+      if (match) visible += 1;
+    });
+    if (countEl) countEl.textContent = String(visible);
+    if (emptyEl) emptyEl.hidden = visible > 0;
+    filterBtns.forEach((btn) => btn.classList.toggle("is-active", (btn.dataset.region || "") === region));
+    renderBranchMarkers(region);
+  };
+
+  if (branchesState) {
+    renderBranchMarkers("");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyRegionFilter(btn.dataset.region || ""));
+    });
+    document.querySelectorAll("[data-focus-branch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.getAttribute("data-focus-branch"));
+        const marker = branchesState.markers.get(id);
+        if (!marker) return;
+        branchesState.map.setView(marker.getLatLng(), 15);
+        marker.openPopup();
+        branchesMapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  }
+
+  const revealEls = document.querySelectorAll(
+    ".section-head, .about-layout, .brands-grid, .services-grid, .location-layout, .branch-toolbar, .branches-layout, .gallery-grid, .contact-shell"
+  );
+  revealEls.forEach((el) => el.classList.add("reveal"));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => io.observe(el));
+})();

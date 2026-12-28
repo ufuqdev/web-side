@@ -1,0 +1,6 @@
+/data/*.sqlite
+/data/*.sqlite-journal
+/uploads/*
+!/uploads/index.php
+!/uploads/.htaccess
+cookies.txt
