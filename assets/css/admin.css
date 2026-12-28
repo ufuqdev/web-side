@@ -155,7 +155,7 @@ th { color: var(--muted); font-weight: 600; }
 .thumb {
   width: 64px;
   height: 48px;
-  object-fit: cover;
+  object-fit: contain;
   background: var(--fog);
 }
 

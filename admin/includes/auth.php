@@ -51,8 +51,10 @@ function admin_header(string $title): void
     $links = [
         'dashboard.php' => 'الرئيسية',
         'banners.php' => 'البنرات',
+        'sections.php' => 'وصف الأقسام',
         'brands.php' => 'العلامات',
         'services.php' => 'الخدمات',
+        'certificates.php' => 'الشهادات',
         'branches.php' => 'الفروع',
         'gallery.php' => 'المعرض',
         'messages.php' => 'الرسائل',

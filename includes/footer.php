@@ -13,13 +13,14 @@ $hours = setting('hours_' . $lang, t('contact_hours'));
             <p><?= e(mb_substr((string) setting('about_' . $lang, ''), 0, 120)) ?>…</p>
         </div>
         <div class="footer-links">
-            <a href="#brands"><?= e(t('nav_brands')) ?></a>
-            <a href="#about"><?= e(t('nav_about')) ?></a>
-            <a href="#services"><?= e(t('nav_services')) ?></a>
-            <a href="#location"><?= e(t('nav_location')) ?></a>
-            <a href="#branches"><?= e(t('nav_branches')) ?></a>
-            <a href="#gallery"><?= e(t('nav_gallery')) ?></a>
-            <a href="#contact"><?= e(t('nav_contact')) ?></a>
+            <a href="<?= e(page_section_url('brands')) ?>"><?= e(t('nav_brands')) ?></a>
+            <a href="<?= e(page_section_url('about')) ?>"><?= e(t('nav_about')) ?></a>
+            <a href="<?= e(page_section_url('services')) ?>"><?= e(t('nav_services')) ?></a>
+            <a href="<?= e(page_section_url('certificates')) ?>"><?= e(t('nav_certificates')) ?></a>
+            <a href="<?= e(page_section_url('location')) ?>"><?= e(t('nav_location')) ?></a>
+            <a href="<?= e(page_section_url('branches')) ?>"><?= e(t('nav_branches')) ?></a>
+            <a href="<?= e(page_section_url('gallery')) ?>"><?= e(t('nav_gallery')) ?></a>
+            <a href="<?= e(page_section_url('contact')) ?>"><?= e(t('nav_contact')) ?></a>
         </div>
         <div class="footer-contact">
             <p><strong><?= e(t('phone_label')) ?></strong> <a href="tel:<?= e(preg_replace('/\s+/', '', (string) setting('phone', ''))) ?>"><?= e(setting('phone', '')) ?></a></p>

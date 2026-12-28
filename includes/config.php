@@ -71,6 +71,23 @@ function maps_url(): string
     return $url !== '' ? $url : 'https://maps.app.goo.gl/d7EewyGSkCGtwmgB9';
 }
 
+/** wa.me link for the dashboard WhatsApp number, or '' when none is set. */
+function whatsapp_url(): string
+{
+    $number = strtr((string) setting('whatsapp', ''), [
+        '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+        '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+    ]);
+    $number = preg_replace('/\D+/', '', $number);
+    if (str_starts_with($number, '00')) {
+        $number = substr($number, 2);
+    } elseif (preg_match('/^0?5\d{8}$/', $number)) {
+        // Local Saudi mobile: wa.me needs the country code.
+        $number = '966' . ltrim($number, '0');
+    }
+    return $number !== '' ? 'https://wa.me/' . $number : '';
+}
+
 function maps_lat(): float
 {
     $lat = (float) setting('map_lat', '26.4055718');
@@ -156,6 +173,39 @@ function handle_upload(string $field, string $subdir = ''): ?string
     }
     $relative = ($subdir ? trim($subdir, '/\\') . '/' : '') . $name;
     return $relative;
+}
+
+function handle_uploads(string $field, string $subdir = ''): array
+{
+    if (!isset($_FILES[$field])) {
+        return [];
+    }
+
+    $files = $_FILES[$field];
+    if (!is_array($files['name'] ?? null)) {
+        $single = handle_upload($field, $subdir);
+        return $single ? [$single] : [];
+    }
+
+    $saved = [];
+    foreach ($files['name'] as $index => $name) {
+        if (($files['error'][$index] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+        $_FILES['_single_upload'] = [
+            'name' => $files['name'][$index],
+            'type' => $files['type'][$index],
+            'tmp_name' => $files['tmp_name'][$index],
+            'error' => $files['error'][$index],
+            'size' => $files['size'][$index],
+        ];
+        $path = handle_upload('_single_upload', $subdir);
+        if ($path) {
+            $saved[] = $path;
+        }
+    }
+    unset($_FILES['_single_upload']);
+    return $saved;
 }
 
 require_once __DIR__ . '/db.php';

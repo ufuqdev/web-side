@@ -22,6 +22,41 @@
     });
   }
 
+  const brandDrop = document.querySelector(".nav-drop");
+  const brandDropToggle = document.querySelector(".nav-drop-toggle");
+  if (brandDrop && brandDropToggle) {
+    const desktopNav = window.matchMedia("(min-width: 761px)");
+    let closeTimer = 0;
+
+    const setBrandDropOpen = (open) => {
+      brandDrop.classList.toggle("is-open", open);
+      brandDropToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    brandDropToggle.addEventListener("click", (event) => {
+      event.preventDefault();
+      setBrandDropOpen(!brandDrop.classList.contains("is-open"));
+    });
+
+    brandDrop.addEventListener("mouseenter", () => {
+      if (!desktopNav.matches) return;
+      window.clearTimeout(closeTimer);
+      setBrandDropOpen(true);
+    });
+
+    brandDrop.addEventListener("mouseleave", () => {
+      if (!desktopNav.matches) return;
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => setBrandDropOpen(false), 180);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!brandDrop.contains(event.target)) {
+        setBrandDropOpen(false);
+      }
+    });
+  }
+
   const slider = document.querySelector("[data-slider]");
   if (slider) {
     const slides = [...slider.querySelectorAll(".hero-slide")];
@@ -232,8 +267,74 @@
     });
   }
 
+  const brandLogo = document.querySelector("[data-brand-logo]");
+  if (brandLogo) {
+    const applyLogoTheme = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        const size = 48;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.drawImage(brandLogo, 0, 0, size, size);
+        const pixels = ctx.getImageData(0, 0, size, size).data;
+        let ink = null;
+        let accent = null;
+        let paper = { r: 244, g: 244, b: 242, n: 0, rs: 0, gs: 0, bs: 0 };
+        for (let i = 0; i < pixels.length; i += 4) {
+          const r = pixels[i];
+          const g = pixels[i + 1];
+          const b = pixels[i + 2];
+          const a = pixels[i + 3];
+          if (a < 140) continue;
+          const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const sat = max === 0 ? 0 : (max - min) / max;
+          if (lum >= 238) {
+            paper.n += 1;
+            paper.rs += r;
+            paper.gs += g;
+            paper.bs += b;
+            continue;
+          }
+          if (!ink || lum < ink.lum) ink = { r, g, b, lum, sat };
+          if (!accent || sat > accent.sat + 0.04) accent = { r, g, b, lum, sat };
+        }
+        if (!ink) return;
+        if (!accent || accent.sat < 0.12) {
+          accent = {
+            r: Math.min(255, ink.r + 28),
+            g: Math.min(255, ink.g + 28),
+            b: Math.min(255, ink.b + 28),
+            lum: Math.min(255, ink.lum + 28),
+            sat: ink.sat,
+          };
+        }
+        const hex = (c) => `#${[c.r, c.g, c.b].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
+        const root = document.body;
+        root.style.setProperty("--brand-ink", hex(ink));
+        root.style.setProperty("--brand-accent", hex(accent));
+        if (paper.n) {
+          const paperColor = {
+            r: Math.round(paper.rs / paper.n),
+            g: Math.round(paper.gs / paper.n),
+            b: Math.round(paper.bs / paper.n),
+          };
+          root.style.setProperty("--brand-paper", hex(paperColor));
+        }
+        root.style.setProperty("--brand-on-accent", accent.lum > 168 ? "#141414" : "#ffffff");
+      } catch (_) {
+        /* Logo sampling is optional when the image cannot be read. */
+      }
+    };
+    if (brandLogo.complete) applyLogoTheme();
+    else brandLogo.addEventListener("load", applyLogoTheme);
+  }
+
   const revealEls = document.querySelectorAll(
-    ".section-head, .about-layout, .brands-grid, .services-grid, .location-layout, .branch-toolbar, .branches-layout, .gallery-grid, .contact-shell"
+    ".section-head, .about-layout, .brands-grid, .services-grid, .certs-head, .certs-grid, .location-layout, .branch-toolbar, .branches-layout, .gallery-grid, .contact-shell, .brand-story-layout"
   );
   revealEls.forEach((el) => el.classList.add("reveal"));
   const io = new IntersectionObserver(

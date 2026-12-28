@@ -32,13 +32,29 @@ function is_rtl(): bool
     return current_lang() === 'ar';
 }
 
-function t(string $key): string
+/**
+ * Section descriptions editable from the dashboard (admin/sections.php).
+ * A saved empty value hides the line; an unsaved one uses the built-in text.
+ */
+function section_text(string $key, ?string $lang = null): string
+{
+    $lang = $lang ?? current_lang();
+    $default = t($key, $lang);
+    if ($default === $key) {
+        $default = '';
+    }
+    return trim((string) setting($key . '_' . $lang, $default));
+}
+
+function t(string $key, ?string $lang = null): string
 {
     static $strings = [
         'ar' => [
             'nav_about' => 'عن الشركة',
             'nav_brands' => 'علاماتنا',
+            'nav_brands_all' => 'كل العلامات',
             'nav_services' => 'خدماتنا',
+            'nav_certificates' => 'شهاداتنا',
             'nav_branches' => 'فروعنا',
             'nav_location' => 'موقعنا',
             'nav_gallery' => 'المعرض',
@@ -48,6 +64,7 @@ function t(string $key): string
             'brands_sub' => 'محفظة علامات مميزة تحت مظلة واحدة',
             'services_title' => 'خدماتنا',
             'services_sub' => 'حلول متكاملة لهوية ونمو العلامات',
+            'certificates_title' => 'شهاداتنا',
             'branches_title' => 'فروعنا',
             'branches_sub' => 'فروع علامات أفق الحروف في الرياض والقصيم',
             'branches_all' => 'كل المناطق',
@@ -76,6 +93,7 @@ function t(string $key): string
             'contact_success' => 'تم إرسال رسالتك بنجاح. شكراً لتواصلك معنا.',
             'contact_error' => 'تعذر إرسال الرسالة. يرجى المحاولة مرة أخرى.',
             'phone_label' => 'الهاتف',
+            'whatsapp_button' => 'تواصل عبر واتساب',
             'email_label' => 'البريد',
             'address_label' => 'العنوان',
             'follow_us' => 'تابعنا',
@@ -87,11 +105,26 @@ function t(string $key): string
             'close' => 'إغلاق',
             'prev_slide' => 'الشريحة السابقة',
             'next_slide' => 'الشريحة التالية',
+            'brand_page_kicker' => 'من أفق الحروف',
+            'brand_visit_site' => 'زيارة الموقع',
+            'brand_visit_branches' => 'زيارة الفروع',
+            'brand_about_title' => 'عن %s',
+            'brand_stat_branches' => 'عدد الفروع',
+            'brand_stat_regions' => 'المناطق',
+            'brand_about_sub' => 'القصة والتجربة',
+            'brand_about_empty' => 'سيتم إضافة النبذة قريباً.',
+            'brand_gallery_title' => 'معرض العلامة',
+            'brand_gallery_sub' => 'لقطات من عالم العلامة',
+            'brand_website' => 'الموقع',
+            'brand_branches_title' => 'فروع %s',
+            'brand_branches_sub' => 'تعرّف على أقرب فرع إليك',
         ],
         'en' => [
             'nav_about' => 'About',
             'nav_brands' => 'Brands',
+            'nav_brands_all' => 'All brands',
             'nav_services' => 'Services',
+            'nav_certificates' => 'Certificates',
             'nav_branches' => 'Branches',
             'nav_location' => 'Location',
             'nav_gallery' => 'Gallery',
@@ -101,6 +134,7 @@ function t(string $key): string
             'brands_sub' => 'A portfolio of distinctive brands under one umbrella',
             'services_title' => 'Our Services',
             'services_sub' => 'Integrated solutions for brand identity and growth',
+            'certificates_title' => 'Our Certificates',
             'branches_title' => 'Our Branches',
             'branches_sub' => 'Ufuq Al-Huroof brand locations in Riyadh and Qassim',
             'branches_all' => 'All regions',
@@ -129,6 +163,7 @@ function t(string $key): string
             'contact_success' => 'Your message was sent successfully. Thank you.',
             'contact_error' => 'Could not send the message. Please try again.',
             'phone_label' => 'Phone',
+            'whatsapp_button' => 'Chat on WhatsApp',
             'email_label' => 'Email',
             'address_label' => 'Address',
             'follow_us' => 'Follow Us',
@@ -140,10 +175,23 @@ function t(string $key): string
             'close' => 'Close',
             'prev_slide' => 'Previous slide',
             'next_slide' => 'Next slide',
+            'brand_page_kicker' => 'By UFUQ',
+            'brand_visit_site' => 'Visit website',
+            'brand_visit_branches' => 'Visit branches',
+            'brand_about_title' => 'About %s',
+            'brand_stat_branches' => 'Branches',
+            'brand_stat_regions' => 'Regions',
+            'brand_about_sub' => 'The story and experience',
+            'brand_about_empty' => 'The story will be added soon.',
+            'brand_gallery_title' => 'Brand gallery',
+            'brand_gallery_sub' => 'Moments from the brand world',
+            'brand_website' => 'Website',
+            'brand_branches_title' => '%s branches',
+            'brand_branches_sub' => 'Find the location nearest you',
         ],
     ];
 
-    $lang = current_lang();
+    $lang = $lang ?? current_lang();
     return $strings[$lang][$key] ?? $key;
 }
 

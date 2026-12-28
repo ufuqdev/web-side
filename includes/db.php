@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/branches.php';
+require_once __DIR__ . '/brands.php';
 
 function init_database(): void
 {
@@ -35,7 +36,25 @@ function init_database(): void
             logo TEXT NOT NULL DEFAULT '',
             url TEXT NOT NULL DEFAULT '',
             sort_order INTEGER NOT NULL DEFAULT 0,
-            is_active INTEGER NOT NULL DEFAULT 1
+            is_active INTEGER NOT NULL DEFAULT 1,
+            slug TEXT NOT NULL DEFAULT '',
+            name_ar TEXT NOT NULL DEFAULT '',
+            name_en TEXT NOT NULL DEFAULT '',
+            tagline_ar TEXT NOT NULL DEFAULT '',
+            tagline_en TEXT NOT NULL DEFAULT '',
+            about_ar TEXT NOT NULL DEFAULT '',
+            about_en TEXT NOT NULL DEFAULT '',
+            hero_image TEXT NOT NULL DEFAULT '',
+            website_url TEXT NOT NULL DEFAULT '',
+            instagram_url TEXT NOT NULL DEFAULT '',
+            x_url TEXT NOT NULL DEFAULT '',
+            branches_url TEXT NOT NULL DEFAULT ''
+        );
+        CREATE TABLE IF NOT EXISTS brand_gallery (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            brand_id INTEGER NOT NULL,
+            image TEXT NOT NULL DEFAULT '',
+            sort_order INTEGER NOT NULL DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS services (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -75,6 +94,16 @@ function init_database(): void
             sort_order INTEGER NOT NULL DEFAULT 0,
             is_active INTEGER NOT NULL DEFAULT 1
         );
+        CREATE TABLE IF NOT EXISTS certificates (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title_ar TEXT NOT NULL DEFAULT '',
+            title_en TEXT NOT NULL DEFAULT '',
+            description_ar TEXT NOT NULL DEFAULT '',
+            description_en TEXT NOT NULL DEFAULT '',
+            image TEXT NOT NULL DEFAULT '',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_active INTEGER NOT NULL DEFAULT 1
+        );
         CREATE TABLE IF NOT EXISTS messages (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
@@ -88,12 +117,17 @@ function init_database(): void
     ");
 
     migrate_branches_schema($pdo);
+    migrate_brands_schema($pdo);
     $pdo->exec("UPDATE brands SET url = '' WHERE TRIM(url) IN ('', '#')");
+    seed_certificates($pdo);
 
     $count = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
     if ($count === 0) {
         seed_database($pdo);
     }
+
+    ensure_portfolio_brands($pdo);
+    sync_brand_pages($pdo);
 
     sync_headquarters($pdo);
     sync_meltwater_branches($pdo);
@@ -362,11 +396,14 @@ function seed_database(PDO $pdo): void
     }
 
     $brands = [
-        ['MDEE', 'assets/img/brand-mdee.jpg', 1],
-        ['HINT', 'assets/img/brand-hint.jpg', 2],
-        ['MLT', 'assets/img/brand-mlt.jpg', 3],
-        ['KIB', 'assets/img/brand-kib.jpg', 4],
-        ['BAHI', 'assets/img/brand-bahi.jpg', 5],
+        ['MDEE', 'assets/img/brand-mdee.png', 1],
+        ['HINT', 'assets/img/brand-hint.png', 2],
+        ['MLT', 'assets/img/brand-mlt.png', 3],
+        ['KIB', 'assets/img/brand-kib.png', 4],
+        ['BAHI', 'assets/img/brand-bahi.png', 5],
+        ['SANBOSA', 'assets/img/brand-sanbosa.png', 6],
+        ['GATEAU', 'assets/img/brand-gateau.png', 7],
+        ['CRELO', 'assets/img/brand-crelo.png', 8],
     ];
     $bStmt = $pdo->prepare('INSERT INTO brands (name, logo, url, sort_order) VALUES (?, ?, ?, ?)');
     foreach ($brands as [$name, $logo, $order]) {
@@ -414,6 +451,25 @@ function seed_database(PDO $pdo): void
     $gStmt = $pdo->prepare('INSERT INTO gallery (title_ar, title_en, image, sort_order) VALUES (?, ?, ?, ?)');
     foreach ($gallery as $row) {
         $gStmt->execute($row);
+    }
+}
+
+function seed_certificates(PDO $pdo): void
+{
+    $count = (int) $pdo->query('SELECT COUNT(*) FROM certificates')->fetchColumn();
+    if ($count > 0) {
+        return;
+    }
+
+    $certificates = [
+        ['شهادة', 'Certificate', 'تحليل المخاطر ونقاط التحكم الحرجة في عنيزة', 'HACCP for Unaizah', 'assets/img/cert-haccp-unaizah.png', 1],
+        ['شهادة', 'Certificate', 'تحليل المخاطر ونقاط التحكم الحرجة في مامولا', 'HACCP for Mamola', 'assets/img/cert-haccp-mamola.png', 2],
+        ['شهادة', 'Certificate', 'نظام إدارة الجودة', 'Quality Management System', 'assets/img/cert-iso.png', 3],
+        ['شهادة', 'Certificate', 'افضل مكان للعمل', 'Best Place to Work', 'assets/img/cert-gptw.png', 4],
+    ];
+    $stmt = $pdo->prepare('INSERT INTO certificates (title_ar, title_en, description_ar, description_en, image, sort_order) VALUES (?, ?, ?, ?, ?, ?)');
+    foreach ($certificates as $row) {
+        $stmt->execute($row);
     }
 }
 
