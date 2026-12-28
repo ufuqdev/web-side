@@ -666,6 +666,7 @@ html[dir="rtl"] .hero-dots button.is-active::after {
   padding: 1.35rem 1.1rem;
   background: #f7f3eb;
   border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
   overflow: hidden;
   transition: background 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }

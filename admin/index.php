@@ -23,9 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تسجيل الدخول | UFUQ Admin</title>
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+    <link rel="icon" href="../favicon.ico?v=round" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png?v=round">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png?v=round">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=round">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
