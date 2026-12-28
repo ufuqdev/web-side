@@ -130,23 +130,14 @@ require __DIR__ . '/includes/header.php';
     <?php endif; ?>
 </section>
 
-<section class="section about" id="about">
-    <div class="container about-layout">
-        <div class="about-mark" aria-hidden="true">
-            <img src="<?= e(url('assets/img/logo-white.png')) ?>" alt="" class="about-logo">
-        </div>
-        <div class="about-copy">
-            <span class="section-index">01</span>
-            <h2><?= e(t('about_title')) ?></h2>
-            <p><?= nl2br(e(setting('about_' . $lang, ''))) ?></p>
-        </div>
-    </div>
-</section>
+<div class="section-bridge" aria-hidden="true">
+    <span></span>
+</div>
 
 <section class="section brands" id="brands">
     <div class="container">
         <header class="section-head">
-            <span class="section-index">02</span>
+            <span class="section-index">01</span>
             <h2><?= e(t('brands_title')) ?></h2>
             <p><?= e(t('brands_sub')) ?></p>
         </header>
@@ -164,6 +155,19 @@ require __DIR__ . '/includes/header.php';
                     <?php endif; ?>
                 </a>
             <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <div class="container about-layout">
+        <div class="about-mark" aria-hidden="true">
+            <img src="<?= e(url('assets/img/logo-white.png')) ?>" alt="" class="about-logo">
+        </div>
+        <div class="about-copy">
+            <span class="section-index">02</span>
+            <h2><?= e(t('about_title')) ?></h2>
+            <p><?= nl2br(e(setting('about_' . $lang, ''))) ?></p>
         </div>
     </div>
 </section>

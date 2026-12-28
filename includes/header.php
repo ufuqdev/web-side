@@ -10,6 +10,9 @@ $siteName = setting('site_name_' . $lang, $lang === 'ar' ? 'أفق الحروف'
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($siteName) ?></title>
     <meta name="description" content="<?= e(setting('about_' . $lang, '')) ?>">
+    <link rel="icon" href="<?= e(url('favicon.ico')) ?>" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= e(url('assets/img/favicon-32x32.png')) ?>">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -26,8 +29,8 @@ $siteName = setting('site_name_' . $lang, $lang === 'ar' ? 'أفق الحروف'
             <span></span><span></span><span></span>
         </button>
         <nav class="site-nav" id="site-nav">
-            <a href="#about"><?= e(t('nav_about')) ?></a>
             <a href="#brands"><?= e(t('nav_brands')) ?></a>
+            <a href="#about"><?= e(t('nav_about')) ?></a>
             <a href="#services"><?= e(t('nav_services')) ?></a>
             <a href="#location"><?= e(t('nav_location')) ?></a>
             <a href="#branches"><?= e(t('nav_branches')) ?></a>

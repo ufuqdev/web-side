@@ -226,6 +226,60 @@ a { color: inherit; text-decoration: none; }
   background: #0a0a0a;
 }
 
+.hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 6.4rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(17, 17, 17, 0.42) 52%, #111 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.section-bridge {
+  position: relative;
+  z-index: 4;
+  margin-top: -1px;
+  padding: 0.55rem 0 0.15rem;
+  background: #111;
+}
+
+.section-bridge span {
+  position: relative;
+  display: block;
+  width: min(18rem, 52%);
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 92, 0.35), var(--accent), rgba(212, 168, 92, 0.35), transparent);
+}
+
+.section-bridge span::before,
+.section-bridge span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.48rem;
+  height: 0.48rem;
+  border: 1px solid var(--accent);
+  background: #111;
+}
+
+.section-bridge span::before {
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 5px #111;
+}
+
+.section-bridge span::after {
+  left: 50%;
+  width: 0.22rem;
+  height: 0.22rem;
+  border: 0;
+  background: var(--accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
 .hero-carousel {
   position: relative;
   min-height: 100svh;
@@ -593,6 +647,7 @@ html[dir="rtl"] .hero-dots button.is-active::after {
   background:
     linear-gradient(180deg, #111 0%, #1a1a1a 100%);
   color: #fff;
+  padding-top: clamp(2.1rem, 4vw, 3rem);
 }
 
 .brands .section-head p { color: rgba(255, 255, 255, 0.55); }
@@ -1475,9 +1530,12 @@ html[lang="en"] .footer-links a:hover { transform: translateX(3px); }
   .gallery-item:nth-child(1),
   .gallery-item:nth-child(6) { grid-column: span 12; }
 
-  .hero-controls { bottom: 1.1rem; }
+  .hero-controls { bottom: 1.55rem; }
   .hero-count { display: none; }
-  .hero-slide { padding-bottom: 6.2rem; }
+  .hero-slide { padding-bottom: 6.6rem; }
+  .hero::after { height: 5.6rem; }
+  .section-bridge { padding: 0.85rem 0 0.3rem; }
+  .section-bridge span { width: min(13.5rem, 62%); }
   .contact-form { padding: 1.25rem; }
   .location-map,
   .branches-map { min-height: 320px; }

@@ -13,8 +13,8 @@ $hours = setting('hours_' . $lang, t('contact_hours'));
             <p><?= e(mb_substr((string) setting('about_' . $lang, ''), 0, 120)) ?>…</p>
         </div>
         <div class="footer-links">
-            <a href="#about"><?= e(t('nav_about')) ?></a>
             <a href="#brands"><?= e(t('nav_brands')) ?></a>
+            <a href="#about"><?= e(t('nav_about')) ?></a>
             <a href="#services"><?= e(t('nav_services')) ?></a>
             <a href="#location"><?= e(t('nav_location')) ?></a>
             <a href="#branches"><?= e(t('nav_branches')) ?></a>
