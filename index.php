@@ -137,23 +137,24 @@ require __DIR__ . '/includes/header.php';
 <section class="section brands" id="brands">
     <div class="container">
         <header class="section-head">
-            <span class="section-index">01</span>
             <h2><?= e(t('brands_title')) ?></h2>
             <p><?= e(t('brands_sub')) ?></p>
         </header>
         <div class="brands-grid reveal-stagger">
             <?php foreach ($brands as $brand): ?>
-                <a class="brand-item" href="<?= e($brand['url'] ?: '#') ?>" <?= $brand['url'] && $brand['url'] !== '#' ? 'target="_blank" rel="noopener"' : '' ?>>
-                    <?php
-                    $logo = (string) ($brand['logo'] ?? '');
-                    $isPlaceholderLogo = $logo === '' || str_starts_with($logo, 'assets/img/brand-');
-                    ?>
+                <?php
+                $logo = (string) ($brand['logo'] ?? '');
+                $isPlaceholderLogo = $logo === '' || str_starts_with($logo, 'assets/img/brand-');
+                $href = brand_href($brand['url'] ?? '');
+                $tag = $href !== '' ? 'a' : 'div';
+                ?>
+                <<?= $tag ?> class="brand-item"<?php if ($href !== ''): ?> href="<?= e($href) ?>" target="_blank" rel="noopener noreferrer"<?php endif; ?>>
                     <?php if (!$isPlaceholderLogo): ?>
                         <img src="<?= e(upload_url($logo)) ?>" alt="<?= e($brand['name']) ?>">
                     <?php else: ?>
                         <span class="brand-fallback"><?= e($brand['name']) ?></span>
                     <?php endif; ?>
-                </a>
+                </<?= $tag ?>>
             <?php endforeach; ?>
         </div>
     </div>
@@ -165,7 +166,6 @@ require __DIR__ . '/includes/header.php';
             <img src="<?= e(url('assets/img/logo-white.png')) ?>" alt="" class="about-logo">
         </div>
         <div class="about-copy">
-            <span class="section-index">02</span>
             <h2><?= e(t('about_title')) ?></h2>
             <p><?= nl2br(e(setting('about_' . $lang, ''))) ?></p>
         </div>
@@ -175,14 +175,12 @@ require __DIR__ . '/includes/header.php';
 <section class="section services" id="services">
     <div class="container">
         <header class="section-head">
-            <span class="section-index">03</span>
             <h2><?= e(t('services_title')) ?></h2>
             <p><?= e(t('services_sub')) ?></p>
         </header>
         <div class="services-grid reveal-stagger">
-            <?php foreach ($services as $si => $service): ?>
+            <?php foreach ($services as $service): ?>
                 <article class="service-item">
-                    <span class="service-num"><?= str_pad((string) ($si + 1), 2, '0', STR_PAD_LEFT) ?></span>
                     <h3><?= e(field($service, 'title')) ?></h3>
                     <p><?= e(field($service, 'description')) ?></p>
                 </article>
@@ -194,7 +192,6 @@ require __DIR__ . '/includes/header.php';
 <section class="section location" id="location">
     <div class="container">
         <header class="section-head">
-            <span class="section-index">04</span>
             <h2><?= e(t('location_title')) ?></h2>
             <p><?= e(t('location_sub')) ?></p>
         </header>
@@ -229,7 +226,6 @@ require __DIR__ . '/includes/header.php';
 <section class="section branches" id="branches">
     <div class="container">
         <header class="section-head">
-            <span class="section-index">05</span>
             <h2><?= e(t('branches_title')) ?></h2>
             <p><?= e(t('branches_sub')) ?></p>
         </header>
@@ -274,7 +270,6 @@ require __DIR__ . '/includes/header.php';
 <section class="section gallery" id="gallery">
     <div class="container">
         <header class="section-head">
-            <span class="section-index">06</span>
             <h2><?= e(t('gallery_title')) ?></h2>
             <p><?= e(t('gallery_sub')) ?></p>
         </header>
@@ -292,7 +287,6 @@ require __DIR__ . '/includes/header.php';
 <section class="section contact" id="contact">
     <div class="container">
         <header class="section-head">
-            <span class="section-index">07</span>
             <h2><?= e(t('contact_title')) ?></h2>
             <p><?= e(t('contact_sub')) ?></p>
         </header>

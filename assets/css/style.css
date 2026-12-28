@@ -14,9 +14,9 @@
   --danger: #c23b3b;
   --ok: #2f6b4f;
   --header-h: 5.75rem;
-  --font-ar: "IBM Plex Sans Arabic", sans-serif;
-  --font-en: "Syne", sans-serif;
-  --font-body-en: "Manrope", sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback: BlinkMacSystemFont", "IBM Plex Sans Arabic Fallback: Segoe UI", "IBM Plex Sans Arabic Fallback: Helvetica Neue", "IBM Plex Sans Arabic Fallback: Arial", "IBM Plex Sans Arabic Fallback: Noto Sans", sans-serif;
+  --font-en: Calibri, "Segoe UI", sans-serif;
+  --font-body-en: Calibri, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
 }
@@ -41,7 +41,7 @@ body {
 
 html[lang="ar"] body { font-family: var(--font-ar); }
 
-h1, h2, h3, .hero-brand, .brand-fallback, .section-index, .service-num {
+h1, h2, h3, .hero-brand, .brand-fallback {
   font-family: var(--font-en);
 }
 
@@ -49,9 +49,7 @@ html[lang="ar"] h1,
 html[lang="ar"] h2,
 html[lang="ar"] h3,
 html[lang="ar"] .hero-brand,
-html[lang="ar"] .brand-fallback,
-html[lang="ar"] .section-index,
-html[lang="ar"] .service-num {
+html[lang="ar"] .brand-fallback {
   font-family: var(--font-ar);
 }
 
@@ -547,25 +545,6 @@ html[dir="rtl"] .hero-dots button.is-active::after {
   max-width: 40rem;
 }
 
-.section-index {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 0.95rem;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  color: var(--accent-deep);
-  text-transform: uppercase;
-}
-
-.section-index::before {
-  content: "";
-  width: 1.6rem;
-  height: 2px;
-  background: var(--accent);
-}
-
 .section-head h2 {
   margin: 0 0 0.8rem;
   font-size: clamp(2.1rem, 4.2vw, 3.35rem);
@@ -596,7 +575,10 @@ html[dir="rtl"] .hero-dots button.is-active::after {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 420px;
+  align-self: center;
+  width: 100%;
+  height: 320px;
+  min-height: 0;
   background:
     radial-gradient(circle at 28% 18%, rgba(212, 168, 92, 0.35), transparent 42%),
     linear-gradient(155deg, #0d0d0d 0%, #1c1c1c 48%, #2b2418 100%);
@@ -623,9 +605,10 @@ html[dir="rtl"] .hero-dots button.is-active::after {
 .about-mark img {
   position: relative;
   z-index: 1;
-  height: min(280px, 72%);
+  height: 148px;
   width: auto;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
+  max-height: 148px;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.4));
   animation: floatY 6s ease-in-out infinite;
 }
 
@@ -651,7 +634,6 @@ html[dir="rtl"] .hero-dots button.is-active::after {
 }
 
 .brands .section-head p { color: rgba(255, 255, 255, 0.55); }
-.brands .section-index { color: var(--accent); }
 
 .brands-grid {
   display: grid;
@@ -680,6 +662,8 @@ html[dir="rtl"] .hero-dots button.is-active::after {
   opacity: 1;
   transition: transform 0.35s var(--ease);
 }
+
+a.brand-item { cursor: pointer; }
 
 .brand-item:hover {
   background: #fff;
@@ -746,15 +730,6 @@ html[dir="rtl"] .hero-dots button.is-active::after {
 }
 
 .service-item:hover::before { transform: scaleY(1); }
-
-.service-num {
-  display: block;
-  margin-bottom: 1.2rem;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  color: var(--accent-deep);
-}
 
 .service-item h3 {
   margin: 0 0 0.7rem;
@@ -1024,7 +999,6 @@ html[lang="en"] .branch-list li:hover { transform: translateX(4px); }
 }
 
 .gallery .section-head p { color: rgba(255, 255, 255, 0.55); }
-.gallery .section-index { color: var(--accent); }
 .gallery .section-head h2 { color: #fff; }
 
 .gallery-grid {
@@ -1531,6 +1505,8 @@ html[lang="en"] .footer-links a:hover { transform: translateX(3px); }
   .gallery-item:nth-child(1),
   .gallery-item:nth-child(6) { grid-column: span 12; }
 
+  .about-mark { height: 250px; }
+  .about-mark img { height: 124px; max-height: 124px; }
   .hero-controls { bottom: 1.55rem; }
   .hero-count { display: none; }
   .hero-slide { padding-bottom: 6.6rem; }

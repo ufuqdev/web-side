@@ -53,6 +53,18 @@ function redirect(string $path): void
     exit;
 }
 
+function brand_href(?string $url): string
+{
+    $url = trim((string) $url);
+    if ($url === '' || $url === '#') {
+        return '';
+    }
+    if (preg_match('#^(https?:)?//#i', $url) || str_starts_with($url, 'mailto:') || str_starts_with($url, 'tel:') || str_starts_with($url, '/') || str_starts_with($url, '#')) {
+        return $url;
+    }
+    return 'https://' . ltrim($url, '/');
+}
+
 function maps_url(): string
 {
     $url = trim((string) setting('maps_url', ''));

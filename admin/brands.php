@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int) ($_POST['id'] ?? 0);
     $logo = handle_upload('logo');
     $name = trim((string) ($_POST['name'] ?? ''));
-    $url = trim((string) ($_POST['url'] ?? ''));
+    $url = brand_href($_POST['url'] ?? '');
     $sort = (int) ($_POST['sort_order'] ?? 0);
     $active = isset($_POST['is_active']) ? 1 : 0;
 
@@ -55,7 +55,8 @@ flash_show();
     <form method="post" enctype="multipart/form-data" class="form-grid">
         <input type="hidden" name="id" value="<?= (int) ($edit['id'] ?? 0) ?>">
         <label>الاسم<input type="text" name="name" value="<?= e($edit['name'] ?? '') ?>" required></label>
-        <label>الرابط<input type="text" name="url" value="<?= e($edit['url'] ?? '#') ?>"></label>
+        <label>رابط العلامة<input type="text" name="url" value="<?= e(($edit['url'] ?? '') === '#' ? '' : ($edit['url'] ?? '')) ?>" placeholder="https://example.com" inputmode="url"></label>
+        <p class="full" style="margin:0;color:#6b6b6b;font-size:0.88rem;">يُفتح هذا الرابط في نافذة جديدة عند الضغط على العلامة في الموقع.</p>
         <label>الترتيب<input type="number" name="sort_order" value="<?= e((string) ($edit['sort_order'] ?? 0)) ?>"></label>
         <label>الشعار<input type="file" name="logo" accept="image/*"></label>
         <label><span><input type="checkbox" name="is_active" <?= !isset($edit) || !empty($edit['is_active']) ? 'checked' : '' ?>> نشط</span></label>
@@ -69,12 +70,13 @@ flash_show();
     <h2>العلامات</h2>
     <div class="table-wrap">
         <table>
-            <thead><tr><th>شعار</th><th>الاسم</th><th>الترتيب</th><th>الحالة</th><th></th></tr></thead>
+            <thead><tr><th>شعار</th><th>الاسم</th><th>الرابط</th><th>الترتيب</th><th>الحالة</th><th></th></tr></thead>
             <tbody>
             <?php foreach ($rows as $row): ?>
                 <tr>
                     <td><?php if ($row['logo']): ?><img class="thumb" src="<?= e(upload_url($row['logo'])) ?>" alt=""><?php else: ?><strong><?= e($row['name']) ?></strong><?php endif; ?></td>
                     <td><?= e($row['name']) ?></td>
+                    <td><?php $href = brand_href($row['url'] ?? ''); ?><?php if ($href !== ''): ?><a href="<?= e($href) ?>" target="_blank" rel="noopener"><?= e($href) ?></a><?php else: ?>—<?php endif; ?></td>
                     <td><?= (int) $row['sort_order'] ?></td>
                     <td><span class="badge <?= $row['is_active'] ? 'badge-on' : 'badge-off' ?>"><?= $row['is_active'] ? 'نشط' : 'موقوف' ?></span></td>
                     <td class="actions">

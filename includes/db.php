@@ -88,6 +88,7 @@ function init_database(): void
     ");
 
     migrate_branches_schema($pdo);
+    $pdo->exec("UPDATE brands SET url = '' WHERE TRIM(url) IN ('', '#')");
 
     $count = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
     if ($count === 0) {
@@ -369,7 +370,7 @@ function seed_database(PDO $pdo): void
     ];
     $bStmt = $pdo->prepare('INSERT INTO brands (name, logo, url, sort_order) VALUES (?, ?, ?, ?)');
     foreach ($brands as [$name, $logo, $order]) {
-        $bStmt->execute([$name, $logo, '#', $order]);
+        $bStmt->execute([$name, $logo, '', $order]);
     }
 
     $services = [
