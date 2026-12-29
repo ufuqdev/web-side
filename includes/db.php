@@ -478,8 +478,13 @@ function seed_certificates(PDO $pdo): void
     }
 }
 
+/** Adds ISO 22000 and Saudi Made once, so later deletions stay deleted. */
 function ensure_quality_certificates(PDO $pdo): void
 {
+    if (setting_value($pdo, 'quality_certificates_added') === '1') {
+        return;
+    }
+
     $wanted = [
         ['شهادة', 'Certificate', 'نظام إدارة سلامة الغذاء ISO 22000', 'ISO 22000 Food Safety Management', 'assets/img/cert-iso-22000.png', 5],
         ['شهادة', 'Certificate', 'صناعة سعودية', 'Saudi Made', 'assets/img/cert-saudi-made.png', 6],
@@ -492,6 +497,7 @@ function ensure_quality_certificates(PDO $pdo): void
             $insert->execute($row);
         }
     }
+    upsert_setting($pdo, 'quality_certificates_added', '1');
 }
 
 init_database();
