@@ -326,9 +326,9 @@ function seed_database(PDO $pdo): void
 
     $settings = [
         'site_name_ar' => 'أفق الحروف التجارية',
-        'site_name_en' => 'Ufuq Al-Huroof Trading',
+        'site_name_en' => 'Ufuq Al-Horouf Trading',
         'about_ar' => 'أفق الحروف شركة تجارية رائدة تجمع تحت مظلتها علامات تجارية متميزة، وتقدّم حلول هوية وتسويق وإدارة علامات بمعايير عالية الجودة والاحترافية.',
-        'about_en' => 'Ufuq Al-Huroof is a leading trading company that unites distinguished brands under one umbrella, delivering identity, marketing, and brand management solutions with high standards of quality and professionalism.',
+        'about_en' => 'Ufuq Al-Horouf is a leading trading company that unites distinguished brands under one umbrella, delivering identity, marketing, and brand management solutions with high standards of quality and professionalism.',
         'phone' => '+966 16 325 2627',
         'email' => 'info@ufuq.sa',
         'address_ar' => 'طريق الملك عبدالله بن عبدالعزيز، حي الريان، بريدة 52382',

@@ -5,6 +5,11 @@ $siteName = setting('site_name_' . $lang, $lang === 'ar' ? 'أفق الحروف'
 $pageTitle = $pageTitle ?? $siteName;
 $pageDescription = $pageDescription ?? (string) setting('about_' . $lang, '');
 $navBrands = active_brands();
+$wholesaleSlugs = ['hint', 'kib'];
+$navWholesale = array_values(array_filter(
+    $navBrands,
+    static fn(array $brand): bool => in_array(strtolower(trim((string) ($brand['slug'] ?? ''))), $wholesaleSlugs, true)
+));
 $bodyClass = trim((string) ($bodyClass ?? ''));
 $bodyStyle = trim((string) ($bodyStyle ?? ''));
 ?>
@@ -23,7 +28,7 @@ $bodyStyle = trim((string) ($bodyStyle ?? ''));
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=goals-center">
+    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=wholesale-1">
 </head>
 <body<?= $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : '' ?><?= $bodyStyle !== '' ? ' style="' . e($bodyStyle) . '"' : '' ?>>
 <header class="site-header" id="top">
@@ -54,13 +59,33 @@ $bodyStyle = trim((string) ($bodyStyle ?? ''));
                     <a class="nav-drop-all" href="<?= e(page_section_url('brands')) ?>"><?= e(t('nav_brands_all')) ?></a>
                 </div>
             </div>
-            <a href="<?= e(page_section_url('services')) ?>"><?= e(t('nav_services')) ?></a>
+            <?php if ($navWholesale): ?>
+            <div class="nav-drop">
+                <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="wholesale-menu">
+                    <span><?= e(t('nav_wholesale')) ?></span>
+                    <svg class="nav-drop-caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false">
+                        <path d="M1.2 1.6 6 6.2 10.8 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="nav-drop-menu" id="wholesale-menu">
+                    <?php foreach ($navWholesale as $navBrand): ?>
+                        <a href="<?= e(brand_page_url($navBrand)) ?>">
+                            <?php if (!empty($navBrand['logo'])): ?>
+                                <img src="<?= e(upload_url($navBrand['logo'])) ?>" alt="">
+                            <?php endif; ?>
+                            <span><?= e(brand_display_name($navBrand)) ?></span>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endif; ?>
+            <a href="https://survey.ufuq.co" target="_blank" rel="noopener"><?= e(t('nav_services')) ?></a>
             <a href="<?= e(page_section_url('about')) ?>"><?= e(t('nav_about')) ?></a>
             <a href="<?= e(page_section_url('branches')) ?>"><?= e(t('nav_branches')) ?></a>
             <a href="<?= e(page_section_url('location')) ?>"><?= e(t('nav_location')) ?></a>
             <a href="<?= e(url('gallery.php')) ?>"><?= e(t('nav_gallery')) ?></a>
             <a href="<?= e(page_section_url('contact')) ?>"><?= e(t('nav_contact')) ?></a>
-            <a href="<?= e(page_section_url('certificates')) ?>"><?= e(t('nav_certificates')) ?></a>
+            <a href="<?= e('https://www.jisr.net/ar/goodfood-corporation/careers-page?host=1&id=21b99eb8-a6c3-4c81-9e96-c6853c7a90a1') ?>" target="_blank" rel="noopener"><?= e(t('nav_certificates')) ?></a>
             <div class="lang-switch" role="group" aria-label="Language">
                 <a class="<?= $lang === 'ar' ? 'active' : '' ?>" href="<?= e(lang_switch_url('ar')) ?>">عربي</a>
                 <a class="<?= $lang === 'en' ? 'active' : '' ?>" href="<?= e(lang_switch_url('en')) ?>">EN</a>

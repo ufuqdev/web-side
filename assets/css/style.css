@@ -819,10 +819,11 @@ a.brand-item { cursor: pointer; }
 }
 
 .certs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.9rem;
-  max-width: 820px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 920px;
   margin-inline: auto;
 }
 
@@ -830,11 +831,13 @@ a.brand-item { cursor: pointer; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1.25rem 0.9rem 1.15rem;
+  flex: 0 1 calc((100% - 1.95rem) / 4);
+  width: calc((100% - 1.95rem) / 4);
+  padding: 0.65rem 0.5rem 0.7rem;
   background: #fff;
   border: 1px solid rgba(10, 10, 10, 0.04);
-  border-radius: 0.9rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
   text-align: center;
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
@@ -849,22 +852,22 @@ a.brand-item { cursor: pointer; }
   width: auto;
   max-width: 128px;
   object-fit: contain;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.5rem;
 }
 
 .cert-card h3 {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.2rem;
   color: #8a3d2c;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
 .cert-card p {
   margin: 0;
-  max-width: 16rem;
+  max-width: 14rem;
   color: #8a867e;
-  font-size: 0.82rem;
-  line-height: 1.6;
+  font-size: 0.76rem;
+  line-height: 1.5;
 }
 
 /* Services */
@@ -1424,6 +1427,27 @@ body.brand-page .btn-accent:hover {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+.brand-hero-actions .btn-whatsapp {
+  width: auto;
+  min-height: 2.7rem;
+  margin-bottom: 0;
+  padding-inline: 1.05rem;
+}
+
+.brand-wholesale-contact {
+  margin: 0.9rem 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+}
+
+.brand-wholesale-contact a {
+  margin-inline-start: 0.45rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.brand-wholesale-contact a:hover { color: #f0d7a4; }
 
 .brand-hero-logo {
   justify-self: end;
@@ -2166,7 +2190,6 @@ body.brand-page .branch-filter:hover {
 /* Responsive */
 @media (max-width: 980px) {
   .brands-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .certs-grid { grid-template-columns: repeat(2, 1fr); }
   .about-layout,
   .brand-hero-inner,
   .brand-story-layout,
@@ -2225,7 +2248,11 @@ body.brand-page .branch-filter:hover {
   .lang-switch { margin: 0.9rem 0 0; width: fit-content; }
 
   .services-grid { grid-template-columns: 1fr; }
-  .certs-grid { grid-template-columns: 1fr 1fr; }
+  .certs-grid { max-width: 520px; }
+  .cert-card {
+    flex-basis: calc((100% - 0.65rem) / 2);
+    width: calc((100% - 0.65rem) / 2);
+  }
   .brands-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .contact-form { grid-template-columns: 1fr 1fr; }
 
@@ -2246,7 +2273,7 @@ body.brand-page .branch-filter:hover {
 
 @media (max-width: 480px) {
   .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .certs-grid,
+  .certs-grid { max-width: 420px; }
   .contact-form { grid-template-columns: 1fr; }
   .brand-mosaic { grid-auto-rows: 160px; gap: 0.6rem; }
   .brand-mosaic-item { border-radius: 1rem; }

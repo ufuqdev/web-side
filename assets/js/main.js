@@ -22,38 +22,56 @@
     });
   }
 
-  const brandDrop = document.querySelector(".nav-drop");
-  const brandDropToggle = document.querySelector(".nav-drop-toggle");
-  if (brandDrop && brandDropToggle) {
+  const navDrops = [...document.querySelectorAll(".nav-drop")];
+  if (navDrops.length) {
     const desktopNav = window.matchMedia("(min-width: 761px)");
-    let closeTimer = 0;
 
-    const setBrandDropOpen = (open) => {
-      brandDrop.classList.toggle("is-open", open);
-      brandDropToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    const setDropOpen = (drop, open) => {
+      const toggleBtn = drop.querySelector(".nav-drop-toggle");
+      drop.classList.toggle("is-open", open);
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
     };
 
-    brandDropToggle.addEventListener("click", (event) => {
-      event.preventDefault();
-      setBrandDropOpen(!brandDrop.classList.contains("is-open"));
-    });
+    const closeOtherDrops = (current) => {
+      navDrops.forEach((drop) => {
+        if (drop !== current) setDropOpen(drop, false);
+      });
+    };
 
-    brandDrop.addEventListener("mouseenter", () => {
-      if (!desktopNav.matches) return;
-      window.clearTimeout(closeTimer);
-      setBrandDropOpen(true);
-    });
+    navDrops.forEach((drop) => {
+      const dropToggle = drop.querySelector(".nav-drop-toggle");
+      if (!dropToggle) return;
+      let closeTimer = 0;
 
-    brandDrop.addEventListener("mouseleave", () => {
-      if (!desktopNav.matches) return;
-      window.clearTimeout(closeTimer);
-      closeTimer = window.setTimeout(() => setBrandDropOpen(false), 180);
+      dropToggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        const open = !drop.classList.contains("is-open");
+        closeOtherDrops(drop);
+        setDropOpen(drop, open);
+      });
+
+      drop.addEventListener("mouseenter", () => {
+        if (!desktopNav.matches) return;
+        window.clearTimeout(closeTimer);
+        closeOtherDrops(drop);
+        setDropOpen(drop, true);
+      });
+
+      drop.addEventListener("mouseleave", () => {
+        if (!desktopNav.matches) return;
+        window.clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(() => setDropOpen(drop, false), 180);
+      });
     });
 
     document.addEventListener("click", (event) => {
-      if (!brandDrop.contains(event.target)) {
-        setBrandDropOpen(false);
-      }
+      navDrops.forEach((drop) => {
+        if (!drop.contains(event.target)) {
+          setDropOpen(drop, false);
+        }
+      });
     });
   }
 
