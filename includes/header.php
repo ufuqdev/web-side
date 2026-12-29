@@ -23,7 +23,7 @@ $bodyStyle = trim((string) ($bodyStyle ?? ''));
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=goals-center">
 </head>
 <body<?= $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : '' ?><?= $bodyStyle !== '' ? ' style="' . e($bodyStyle) . '"' : '' ?>>
 <header class="site-header" id="top">
@@ -54,10 +54,10 @@ $bodyStyle = trim((string) ($bodyStyle ?? ''));
                     <a class="nav-drop-all" href="<?= e(page_section_url('brands')) ?>"><?= e(t('nav_brands_all')) ?></a>
                 </div>
             </div>
-            <a href="<?= e(page_section_url('about')) ?>"><?= e(t('nav_about')) ?></a>
             <a href="<?= e(page_section_url('services')) ?>"><?= e(t('nav_services')) ?></a>
-            <a href="<?= e(page_section_url('location')) ?>"><?= e(t('nav_location')) ?></a>
+            <a href="<?= e(page_section_url('about')) ?>"><?= e(t('nav_about')) ?></a>
             <a href="<?= e(page_section_url('branches')) ?>"><?= e(t('nav_branches')) ?></a>
+            <a href="<?= e(page_section_url('location')) ?>"><?= e(t('nav_location')) ?></a>
             <a href="<?= e(url('gallery.php')) ?>"><?= e(t('nav_gallery')) ?></a>
             <a href="<?= e(page_section_url('contact')) ?>"><?= e(t('nav_contact')) ?></a>
             <a href="<?= e(page_section_url('certificates')) ?>"><?= e(t('nav_certificates')) ?></a>

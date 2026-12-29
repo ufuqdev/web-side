@@ -121,6 +121,7 @@ function init_database(): void
     migrate_brands_schema($pdo);
     $pdo->exec("UPDATE brands SET url = '' WHERE TRIM(url) IN ('', '#')");
     seed_certificates($pdo);
+    ensure_quality_certificates($pdo);
     ensure_goals($pdo);
 
     $count = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
@@ -468,10 +469,28 @@ function seed_certificates(PDO $pdo): void
         ['شهادة', 'Certificate', 'تحليل المخاطر ونقاط التحكم الحرجة في مامولا', 'HACCP for Mamola', 'assets/img/cert-haccp-mamola.png', 2],
         ['شهادة', 'Certificate', 'نظام إدارة الجودة', 'Quality Management System', 'assets/img/cert-iso.png', 3],
         ['شهادة', 'Certificate', 'افضل مكان للعمل', 'Best Place to Work', 'assets/img/cert-gptw.png', 4],
+        ['شهادة', 'Certificate', 'نظام إدارة سلامة الغذاء ISO 22000', 'ISO 22000 Food Safety Management', 'assets/img/cert-iso-22000.png', 5],
+        ['شهادة', 'Certificate', 'صناعة سعودية', 'Saudi Made', 'assets/img/cert-saudi-made.png', 6],
     ];
     $stmt = $pdo->prepare('INSERT INTO certificates (title_ar, title_en, description_ar, description_en, image, sort_order) VALUES (?, ?, ?, ?, ?, ?)');
     foreach ($certificates as $row) {
         $stmt->execute($row);
+    }
+}
+
+function ensure_quality_certificates(PDO $pdo): void
+{
+    $wanted = [
+        ['شهادة', 'Certificate', 'نظام إدارة سلامة الغذاء ISO 22000', 'ISO 22000 Food Safety Management', 'assets/img/cert-iso-22000.png', 5],
+        ['شهادة', 'Certificate', 'صناعة سعودية', 'Saudi Made', 'assets/img/cert-saudi-made.png', 6],
+    ];
+    $exists = $pdo->prepare('SELECT id FROM certificates WHERE image = ? LIMIT 1');
+    $insert = $pdo->prepare('INSERT INTO certificates (title_ar, title_en, description_ar, description_en, image, sort_order) VALUES (?, ?, ?, ?, ?, ?)');
+    foreach ($wanted as $row) {
+        $exists->execute([$row[4]]);
+        if (!$exists->fetch()) {
+            $insert->execute($row);
+        }
     }
 }
 

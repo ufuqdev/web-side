@@ -7,17 +7,17 @@ require_admin();
 $groups = [
     'الصفحة الرئيسية' => [
         'brands_sub' => 'علاماتنا التجارية',
+        'services_sub' => 'خدماتنا',
         'goals_title' => 'أهدافنا — العنوان',
         'goals_sub' => 'أهدافنا',
         'values_title' => 'قيمنا — العنوان',
         'values_sub' => 'قيمنا',
-        'services_sub' => 'خدماتنا',
-        'certificates_sub' => 'شهاداتنا',
-        'location_sub' => 'موقعنا',
         'branches_sub' => 'فروعنا',
-        'gallery_sub' => 'المعرض',
+        'location_sub' => 'موقعنا',
         'contact_sub' => 'تواصل معنا',
         'contact_panel_text' => 'تواصل معنا — نص البطاقة',
+        'certificates_sub' => 'شهاداتنا',
+        'gallery_sub' => 'المعرض',
     ],
     'صفحة العلامة (لكل العلامات)' => [
         'brand_about_sub' => 'عن (اسم العلامة)',

@@ -159,18 +159,6 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<section class="section about" id="about">
-    <div class="container about-layout">
-        <div class="about-mark" aria-hidden="true">
-            <img src="<?= e(url('assets/img/logo-white.png')) ?>" alt="" class="about-logo">
-        </div>
-        <div class="about-copy">
-            <h2><?= e(t('about_title')) ?></h2>
-            <p><?= nl2br(e(setting('about_' . $lang, ''))) ?></p>
-        </div>
-    </div>
-</section>
-
 <section class="section services" id="services">
     <div class="container">
         <header class="section-head">
@@ -188,39 +176,68 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<section class="section location" id="location">
-    <div class="container">
-        <header class="section-head">
-            <h2><?= e(t('location_title')) ?></h2>
-            <?php if ($sub = section_text('location_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
-        </header>
-        <div class="location-layout">
-            <aside class="location-card">
-                <span class="location-kicker"><?= e(t('location_hq')) ?></span>
-                <h3><?= e(setting('site_name_' . $lang, $hqName)) ?></h3>
-                <ul class="location-meta">
-                    <li>
-                        <small><?= e(t('address_label')) ?></small>
-                        <a href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e(setting('address_' . $lang, '')) ?></a>
-                    </li>
-                    <li>
-                        <small><?= e(t('phone_label')) ?></small>
-                        <a href="tel:<?= e(preg_replace('/\s+/', '', (string) setting('phone', ''))) ?>"><?= e(setting('phone', '')) ?></a>
-                    </li>
-                    <li>
-                        <small><?= e(t('hours_label')) ?></small>
-                        <strong><?= e($hours) ?></strong>
-                    </li>
-                </ul>
-                <div class="location-actions">
-                    <a class="btn btn-accent" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e(t('location_open_maps')) ?></a>
-                    <a class="btn btn-ghost-dark" href="https://www.google.com/maps/dir/?api=1&destination=<?= e((string) $hqLat) ?>,<?= e((string) $hqLng) ?>" target="_blank" rel="noopener"><?= e(t('location_directions')) ?></a>
-                </div>
-            </aside>
-            <div id="location-map" class="location-map" data-branches='<?= e(json_encode($hqJson, JSON_UNESCAPED_UNICODE)) ?>' data-lat="<?= e((string) $hqLat) ?>" data-lng="<?= e((string) $hqLng) ?>"></div>
+<section class="section about" id="about">
+    <div class="container about-layout">
+        <div class="about-mark" aria-hidden="true">
+            <img src="<?= e(url('assets/img/logo-white.png')) ?>" alt="" class="about-logo">
+        </div>
+        <div class="about-copy">
+            <h2><?= e(t('about_title')) ?></h2>
+            <p><?= nl2br(e(setting('about_' . $lang, ''))) ?></p>
         </div>
     </div>
 </section>
+
+<?php if ($goals): ?>
+<section class="section goals" id="goals">
+    <div class="container">
+        <header class="section-head">
+            <h2><?= e(section_text('goals_title') ?: t('goals_title')) ?></h2>
+            <?php if ($sub = section_text('goals_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
+        </header>
+        <div class="goals-grid reveal-stagger">
+            <?php foreach ($goals as $goal): ?>
+                <article class="goal-card">
+                    <?php if (!empty($goal['icon'])): ?>
+                        <span class="goal-icon"><img src="<?= e(upload_url($goal['icon'])) ?>" alt=""></span>
+                    <?php endif; ?>
+                    <h3><?= e(field($goal, 'title')) ?></h3>
+                    <p><?= e(field($goal, 'description')) ?></p>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<?php if ($companyValues): ?>
+<section class="section values" id="values">
+    <div class="container">
+        <header class="section-head">
+            <h2><?= e(section_text('values_title') ?: t('values_title')) ?></h2>
+            <?php if ($sub = section_text('values_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
+        </header>
+        <div class="values-grid reveal-stagger">
+            <?php foreach ($companyValues as $value): ?>
+                <article class="value-card">
+                    <?php if (!empty($value['icon'])): ?>
+                        <?php // Transparent formats are repainted gold by CSS; others are shown as uploaded. ?>
+                        <span class="value-icon" aria-hidden="true">
+                            <?php if (in_array(strtolower(pathinfo($value['icon'], PATHINFO_EXTENSION)), ['svg', 'png', 'webp'], true)): ?>
+                                <span class="value-glyph" style="--icon: url('<?= e(upload_url($value['icon'])) ?>')"></span>
+                            <?php else: ?>
+                                <img src="<?= e(upload_url($value['icon'])) ?>" alt="">
+                            <?php endif; ?>
+                        </span>
+                    <?php endif; ?>
+                    <h3><?= e(field($value, 'title')) ?></h3>
+                    <?php if ($description = field($value, 'description')): ?><p><?= e($description) ?></p><?php endif; ?>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <section class="section branches" id="branches">
     <div class="container">
@@ -262,6 +279,40 @@ require __DIR__ . '/includes/header.php';
                 <p class="branch-empty" data-branch-empty hidden><?= e(t('branches_empty')) ?></p>
             </div>
             <div id="branches-map" class="branches-map" data-branches='<?= e(json_encode($branchJson, JSON_UNESCAPED_UNICODE)) ?>' data-lat="<?= e((string) $hqLat) ?>" data-lng="<?= e((string) $hqLng) ?>"></div>
+        </div>
+    </div>
+</section>
+
+<section class="section location" id="location">
+    <div class="container">
+        <header class="section-head">
+            <h2><?= e(t('location_title')) ?></h2>
+            <?php if ($sub = section_text('location_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
+        </header>
+        <div class="location-layout">
+            <aside class="location-card">
+                <span class="location-kicker"><?= e(t('location_hq')) ?></span>
+                <h3><?= e(setting('site_name_' . $lang, $hqName)) ?></h3>
+                <ul class="location-meta">
+                    <li>
+                        <small><?= e(t('address_label')) ?></small>
+                        <a href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e(setting('address_' . $lang, '')) ?></a>
+                    </li>
+                    <li>
+                        <small><?= e(t('phone_label')) ?></small>
+                        <a href="tel:<?= e(preg_replace('/\s+/', '', (string) setting('phone', ''))) ?>"><?= e(setting('phone', '')) ?></a>
+                    </li>
+                    <li>
+                        <small><?= e(t('hours_label')) ?></small>
+                        <strong><?= e($hours) ?></strong>
+                    </li>
+                </ul>
+                <div class="location-actions">
+                    <a class="btn btn-accent" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e(t('location_open_maps')) ?></a>
+                    <a class="btn btn-ghost-dark" href="https://www.google.com/maps/dir/?api=1&destination=<?= e((string) $hqLat) ?>,<?= e((string) $hqLng) ?>" target="_blank" rel="noopener"><?= e(t('location_directions')) ?></a>
+                </div>
+            </aside>
+            <div id="location-map" class="location-map" data-branches='<?= e(json_encode($hqJson, JSON_UNESCAPED_UNICODE)) ?>' data-lat="<?= e((string) $hqLat) ?>" data-lng="<?= e((string) $hqLng) ?>"></div>
         </div>
     </div>
 </section>
@@ -356,57 +407,6 @@ require __DIR__ . '/includes/header.php';
         </div>
     </div>
 </section>
-
-<?php if ($goals): ?>
-<section class="section goals" id="goals">
-    <div class="container">
-        <header class="section-head">
-            <h2><?= e(section_text('goals_title') ?: t('goals_title')) ?></h2>
-            <?php if ($sub = section_text('goals_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
-        </header>
-        <div class="goals-grid reveal-stagger">
-            <?php foreach ($goals as $goal): ?>
-                <article class="goal-card">
-                    <?php if (!empty($goal['icon'])): ?>
-                        <span class="goal-icon"><img src="<?= e(upload_url($goal['icon'])) ?>" alt=""></span>
-                    <?php endif; ?>
-                    <h3><?= e(field($goal, 'title')) ?></h3>
-                    <p><?= e(field($goal, 'description')) ?></p>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
-<?php if ($companyValues): ?>
-<section class="section values" id="values">
-    <div class="container">
-        <header class="section-head">
-            <h2><?= e(section_text('values_title') ?: t('values_title')) ?></h2>
-            <?php if ($sub = section_text('values_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
-        </header>
-        <div class="values-grid reveal-stagger">
-            <?php foreach ($companyValues as $value): ?>
-                <article class="value-card">
-                    <?php if (!empty($value['icon'])): ?>
-                        <?php // Transparent formats are repainted gold by CSS; others are shown as uploaded. ?>
-                        <span class="value-icon" aria-hidden="true">
-                            <?php if (in_array(strtolower(pathinfo($value['icon'], PATHINFO_EXTENSION)), ['svg', 'png', 'webp'], true)): ?>
-                                <span class="value-glyph" style="--icon: url('<?= e(upload_url($value['icon'])) ?>')"></span>
-                            <?php else: ?>
-                                <img src="<?= e(upload_url($value['icon'])) ?>" alt="">
-                            <?php endif; ?>
-                        </span>
-                    <?php endif; ?>
-                    <h3><?= e(field($value, 'title')) ?></h3>
-                    <?php if ($description = field($value, 'description')): ?><p><?= e($description) ?></p><?php endif; ?>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
 
 <?php if ($certificates): ?>
 <section class="section certificates" id="certificates">
