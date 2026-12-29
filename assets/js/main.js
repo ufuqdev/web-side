@@ -126,26 +126,63 @@
   if (lightbox) {
     const img = lightbox.querySelector("img");
     const closeBtn = lightbox.querySelector(".lightbox-close");
-    document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+    const items = [...document.querySelectorAll("[data-lightbox]")];
+    const prevPhoto = lightbox.querySelector("[data-lightbox-prev]");
+    const nextPhoto = lightbox.querySelector("[data-lightbox-next]");
+    const caption = lightbox.querySelector("[data-lightbox-caption]");
+    const count = lightbox.querySelector("[data-lightbox-count]");
+    let current = 0;
+
+    const showPhoto = (i) => {
+      current = (i + items.length) % items.length;
+      img.src = items[current].getAttribute("data-lightbox");
+      img.alt = items[current].getAttribute("aria-label") || "";
+      if (caption) caption.textContent = img.alt;
+      if (count) count.textContent = `${current + 1} / ${items.length}`;
+    };
+
+    items.forEach((btn, i) => {
       btn.addEventListener("click", () => {
-        img.src = btn.getAttribute("data-lightbox");
-        img.alt = btn.getAttribute("aria-label") || "";
+        showPhoto(i);
         lightbox.hidden = false;
         document.body.style.overflow = "hidden";
+        closeBtn?.focus();
       });
     });
     const close = () => {
       lightbox.hidden = true;
       img.src = "";
       document.body.style.overflow = "";
+      items[current]?.focus({ preventScroll: true });
     };
     closeBtn?.addEventListener("click", close);
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) close();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !lightbox.hidden) close();
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") close();
+      if (!prevPhoto || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      const forward = (e.key === "ArrowRight") !== (document.documentElement.dir === "rtl");
+      showPhoto(current + (forward ? 1 : -1));
     });
+
+    if (prevPhoto && nextPhoto) {
+      prevPhoto.hidden = nextPhoto.hidden = items.length < 2;
+      prevPhoto.addEventListener("click", () => showPhoto(current - 1));
+      nextPhoto.addEventListener("click", () => showPhoto(current + 1));
+
+      let touchX = 0;
+      lightbox.addEventListener("touchstart", (e) => {
+        touchX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) < 40) return;
+        const forward = (dx < 0) !== (document.documentElement.dir === "rtl");
+        showPhoto(current + (forward ? 1 : -1));
+      }, { passive: true });
+    }
   }
 
   const escapeHtml = (value) =>
@@ -334,7 +371,7 @@
   }
 
   const revealEls = document.querySelectorAll(
-    ".section-head, .about-layout, .brands-grid, .services-grid, .certs-head, .certs-grid, .location-layout, .branch-toolbar, .branches-layout, .gallery-grid, .contact-shell, .brand-story-layout"
+    ".section-head, .about-layout, .brands-grid, .services-grid, .goals-grid, .values-grid, .certs-head, .certs-grid, .location-layout, .branch-toolbar, .branches-layout, .contact-shell, .brand-story-layout"
   );
   revealEls.forEach((el) => el.classList.add("reveal"));
   const io = new IntersectionObserver(

@@ -53,6 +53,8 @@ function admin_header(string $title): void
         'banners.php' => 'البنرات',
         'sections.php' => 'وصف الأقسام',
         'brands.php' => 'العلامات',
+        'goals.php' => 'أهدافنا',
+        'values.php' => 'قيمنا',
         'services.php' => 'الخدمات',
         'certificates.php' => 'الشهادات',
         'branches.php' => 'الفروع',

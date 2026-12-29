@@ -7,6 +7,10 @@ require_admin();
 $groups = [
     'الصفحة الرئيسية' => [
         'brands_sub' => 'علاماتنا التجارية',
+        'goals_title' => 'أهدافنا — العنوان',
+        'goals_sub' => 'أهدافنا',
+        'values_title' => 'قيمنا — العنوان',
+        'values_sub' => 'قيمنا',
         'services_sub' => 'خدماتنا',
         'certificates_sub' => 'شهاداتنا',
         'location_sub' => 'موقعنا',

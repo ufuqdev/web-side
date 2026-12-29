@@ -9,11 +9,12 @@ $pdo = db();
 $banners = $pdo->query('SELECT * FROM banners WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
 $brands = $pdo->query('SELECT * FROM brands WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
 $services = $pdo->query('SELECT * FROM services WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
+$goals = $pdo->query("SELECT * FROM goals WHERE is_active = 1 AND kind = 'goal' ORDER BY sort_order, id")->fetchAll();
+$companyValues = $pdo->query("SELECT * FROM goals WHERE is_active = 1 AND kind = 'value' ORDER BY sort_order, id")->fetchAll();
 $certificates = $pdo->query('SELECT * FROM certificates WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
 $allBranches = $pdo->query('SELECT * FROM branches WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
 $hqBranches = array_values(array_filter($allBranches, static fn(array $b): bool => ($b['kind'] ?? '') === 'hq'));
 $branches = array_values(array_filter($allBranches, static fn(array $b): bool => ($b['kind'] ?? 'branch') !== 'hq'));
-$gallery = $pdo->query('SELECT * FROM gallery WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
 
 $flash = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form'] ?? '') === 'contact') {
@@ -89,7 +90,8 @@ require __DIR__ . '/includes/header.php';
                         <p class="hero-sub"><?= e(field($banner, 'subtitle')) ?></p>
                         <div class="hero-actions">
                             <?php if (field($banner, 'cta_label')): ?>
-                                <a class="btn btn-accent" href="<?= e($banner['cta_url'] ?: '#brands') ?>"><?= e(field($banner, 'cta_label')) ?></a>
+                                <?php $ctaUrl = $banner['cta_url'] ?: '#brands'; ?>
+                                <a class="btn btn-accent" href="<?= e($ctaUrl === '#gallery' ? url('gallery.php') : $ctaUrl) ?>"><?= e(field($banner, 'cta_label')) ?></a>
                             <?php endif; ?>
                             <a class="btn btn-ghost-light" href="#branches"><?= e(t('nav_branches')) ?></a>
                         </div>
@@ -186,30 +188,6 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<?php if ($certificates): ?>
-<section class="section certificates" id="certificates">
-    <div class="container">
-        <header class="certs-head">
-            <span></span>
-            <h2><?= e(t('certificates_title')) ?></h2>
-            <span></span>
-        </header>
-        <?php if ($sub = section_text('certificates_sub')): ?><p class="certs-sub"><?= e($sub) ?></p><?php endif; ?>
-        <div class="certs-grid reveal-stagger">
-            <?php foreach ($certificates as $certificate): ?>
-                <article class="cert-card">
-                    <?php if (!empty($certificate['image'])): ?>
-                        <img src="<?= e(upload_url($certificate['image'])) ?>" alt="<?= e(field($certificate, 'description') ?: field($certificate, 'title')) ?>">
-                    <?php endif; ?>
-                    <h3><?= e(field($certificate, 'title')) ?></h3>
-                    <p><?= e(field($certificate, 'description')) ?></p>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
 <section class="section location" id="location">
     <div class="container">
         <header class="section-head">
@@ -288,23 +266,6 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<section class="section gallery" id="gallery">
-    <div class="container">
-        <header class="section-head">
-            <h2><?= e(t('gallery_title')) ?></h2>
-            <?php if ($sub = section_text('gallery_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
-        </header>
-        <div class="gallery-grid reveal-stagger">
-            <?php foreach ($gallery as $item): ?>
-                <button type="button" class="gallery-item" data-lightbox="<?= e(upload_url($item['image'])) ?>" aria-label="<?= e(field($item, 'title')) ?>">
-                    <img src="<?= e(upload_url($item['image'])) ?>" alt="<?= e(field($item, 'title')) ?>" loading="lazy">
-                    <span><?= e(field($item, 'title')) ?></span>
-                </button>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
 <section class="section contact" id="contact">
     <div class="container">
         <header class="section-head">
@@ -348,9 +309,21 @@ require __DIR__ . '/includes/header.php';
                 <p class="contact-hours"><?= e($hours) ?></p>
                 <a class="contact-map-link" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e(t('location_open_maps')) ?></a>
                 <div class="social-links">
-                    <?php if (setting('social_instagram')): ?><a href="<?= e(setting('social_instagram')) ?>" target="_blank" rel="noopener">Instagram</a><?php endif; ?>
-                    <?php if (setting('social_twitter')): ?><a href="<?= e(setting('social_twitter')) ?>" target="_blank" rel="noopener">X</a><?php endif; ?>
-                    <?php if (setting('social_linkedin')): ?><a href="<?= e(setting('social_linkedin')) ?>" target="_blank" rel="noopener">LinkedIn</a><?php endif; ?>
+                    <?php if (setting('social_instagram')): ?>
+                        <a href="<?= e(setting('social_instagram')) ?>" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                    <?php endif; ?>
+                    <?php if (setting('social_twitter')): ?>
+                        <a href="<?= e(setting('social_twitter')) ?>" target="_blank" rel="noopener" aria-label="X" title="X">
+                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    <?php endif; ?>
+                    <?php if (setting('social_linkedin')): ?>
+                        <a href="<?= e(setting('social_linkedin')) ?>" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                        </a>
+                    <?php endif; ?>
                 </div>
             </aside>
             <form class="contact-form" method="post" action="#contact">
@@ -376,12 +349,87 @@ require __DIR__ . '/includes/header.php';
                 </label>
                 <label class="full">
                     <?= e(t('contact_message')) ?>
-                    <textarea name="message" rows="5" required></textarea>
+                    <textarea name="message" rows="4" required></textarea>
                 </label>
                 <button type="submit" class="btn btn-accent"><?= e(t('contact_send')) ?></button>
             </form>
         </div>
     </div>
 </section>
+
+<?php if ($goals): ?>
+<section class="section goals" id="goals">
+    <div class="container">
+        <header class="section-head">
+            <h2><?= e(section_text('goals_title') ?: t('goals_title')) ?></h2>
+            <?php if ($sub = section_text('goals_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
+        </header>
+        <div class="goals-grid reveal-stagger">
+            <?php foreach ($goals as $goal): ?>
+                <article class="goal-card">
+                    <?php if (!empty($goal['icon'])): ?>
+                        <span class="goal-icon"><img src="<?= e(upload_url($goal['icon'])) ?>" alt=""></span>
+                    <?php endif; ?>
+                    <h3><?= e(field($goal, 'title')) ?></h3>
+                    <p><?= e(field($goal, 'description')) ?></p>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<?php if ($companyValues): ?>
+<section class="section values" id="values">
+    <div class="container">
+        <header class="section-head">
+            <h2><?= e(section_text('values_title') ?: t('values_title')) ?></h2>
+            <?php if ($sub = section_text('values_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
+        </header>
+        <div class="values-grid reveal-stagger">
+            <?php foreach ($companyValues as $value): ?>
+                <article class="value-card">
+                    <?php if (!empty($value['icon'])): ?>
+                        <?php // Transparent formats are repainted gold by CSS; others are shown as uploaded. ?>
+                        <span class="value-icon" aria-hidden="true">
+                            <?php if (in_array(strtolower(pathinfo($value['icon'], PATHINFO_EXTENSION)), ['svg', 'png', 'webp'], true)): ?>
+                                <span class="value-glyph" style="--icon: url('<?= e(upload_url($value['icon'])) ?>')"></span>
+                            <?php else: ?>
+                                <img src="<?= e(upload_url($value['icon'])) ?>" alt="">
+                            <?php endif; ?>
+                        </span>
+                    <?php endif; ?>
+                    <h3><?= e(field($value, 'title')) ?></h3>
+                    <?php if ($description = field($value, 'description')): ?><p><?= e($description) ?></p><?php endif; ?>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<?php if ($certificates): ?>
+<section class="section certificates" id="certificates">
+    <div class="container">
+        <header class="certs-head">
+            <span></span>
+            <h2><?= e(t('certificates_title')) ?></h2>
+            <span></span>
+        </header>
+        <?php if ($sub = section_text('certificates_sub')): ?><p class="certs-sub"><?= e($sub) ?></p><?php endif; ?>
+        <div class="certs-grid reveal-stagger">
+            <?php foreach ($certificates as $certificate): ?>
+                <article class="cert-card">
+                    <?php if (!empty($certificate['image'])): ?>
+                        <img src="<?= e(upload_url($certificate['image'])) ?>" alt="<?= e(field($certificate, 'description') ?: field($certificate, 'title')) ?>">
+                    <?php endif; ?>
+                    <h3><?= e(field($certificate, 'title')) ?></h3>
+                    <p><?= e(field($certificate, 'description')) ?></p>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/branches.php';
 require_once __DIR__ . '/brands.php';
+require_once __DIR__ . '/goals.php';
 
 function init_database(): void
 {
@@ -120,6 +121,7 @@ function init_database(): void
     migrate_brands_schema($pdo);
     $pdo->exec("UPDATE brands SET url = '' WHERE TRIM(url) IN ('', '#')");
     seed_certificates($pdo);
+    ensure_goals($pdo);
 
     $count = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
     if ($count === 0) {

@@ -56,11 +56,11 @@ $bodyStyle = trim((string) ($bodyStyle ?? ''));
             </div>
             <a href="<?= e(page_section_url('about')) ?>"><?= e(t('nav_about')) ?></a>
             <a href="<?= e(page_section_url('services')) ?>"><?= e(t('nav_services')) ?></a>
-            <a href="<?= e(page_section_url('certificates')) ?>"><?= e(t('nav_certificates')) ?></a>
             <a href="<?= e(page_section_url('location')) ?>"><?= e(t('nav_location')) ?></a>
             <a href="<?= e(page_section_url('branches')) ?>"><?= e(t('nav_branches')) ?></a>
-            <a href="<?= e(page_section_url('gallery')) ?>"><?= e(t('nav_gallery')) ?></a>
+            <a href="<?= e(url('gallery.php')) ?>"><?= e(t('nav_gallery')) ?></a>
             <a href="<?= e(page_section_url('contact')) ?>"><?= e(t('nav_contact')) ?></a>
+            <a href="<?= e(page_section_url('certificates')) ?>"><?= e(t('nav_certificates')) ?></a>
             <div class="lang-switch" role="group" aria-label="Language">
                 <a class="<?= $lang === 'ar' ? 'active' : '' ?>" href="<?= e(lang_switch_url('ar')) ?>">عربي</a>
                 <a class="<?= $lang === 'en' ? 'active' : '' ?>" href="<?= e(lang_switch_url('en')) ?>">EN</a>
