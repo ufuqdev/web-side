@@ -9,7 +9,7 @@ $year = '2027';
         <div class="container">
             <nav class="footer-links" aria-label="<?= e($lang === 'ar' ? 'روابط قانونية' : 'Legal links') ?>">
                 <a href="<?= e(url('privacy.php')) ?>"><?= e(t('footer_privacy')) ?></a>
-                <a href="<?= e(url('policies.php')) ?>"><?= e(t('footer_policies')) ?></a>
+                <a href="<?= e(url('policies.php')) ?>"><?= e(t('footer_terms')) ?></a>
             </nav>
             <p>&copy; <?= e($year) ?> <?= e($siteName) ?>. <?= e(t('rights')) ?>.</p>
         </div>

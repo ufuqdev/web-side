@@ -1486,6 +1486,10 @@ body.brand-page .btn-accent:hover {
   font-size: 0.92rem;
 }
 
+.brand-wholesale-contact + .brand-wholesale-contact {
+  margin-top: 0.35rem;
+}
+
 .brand-wholesale-contact a {
   margin-inline-start: 0.45rem;
   color: #fff;
