@@ -16,10 +16,10 @@ $bodyStyle = trim((string) ($bodyStyle ?? ''));
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
     <meta name="description" content="<?= e($pageDescription) ?>">
-    <link rel="icon" href="<?= e(url('favicon.ico')) ?>?v=round" sizes="any">
-    <link rel="icon" type="image/png" sizes="16x16" href="<?= e(url('assets/img/favicon-16x16.png')) ?>?v=round">
-    <link rel="icon" type="image/png" sizes="32x32" href="<?= e(url('assets/img/favicon-32x32.png')) ?>?v=round">
-    <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>?v=round">
+    <link rel="icon" href="<?= e(url('favicon.ico')) ?>?v=corners" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= e(url('assets/img/favicon-16x16.png')) ?>?v=corners">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= e(url('assets/img/favicon-32x32.png')) ?>?v=corners">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>?v=corners">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
