@@ -1355,16 +1355,23 @@ body.brand-page .btn-accent:hover {
   position: absolute;
   inset: 0;
   background: var(--brand-hero-image) center / cover no-repeat;
+  filter: brightness(1.3);
   transform: scale(1.04);
 }
 
 .brand-hero-overlay {
+  --shade: var(--brand-hero, #080808);
+  --shade-angle: 90deg; /* darker side sits behind the text */
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--brand-hero, #080808) 86%, transparent), color-mix(in srgb, var(--brand-hero, #080808) 32%, transparent) 58%, color-mix(in srgb, var(--brand-hero, #080808) 58%, transparent)),
-    linear-gradient(180deg, color-mix(in srgb, var(--brand-hero, #080808) 38%, transparent), color-mix(in srgb, var(--brand-hero, #080808) 82%, transparent));
+    linear-gradient(var(--shade-angle), color-mix(in srgb, var(--shade) 52%, transparent), color-mix(in srgb, var(--shade) 8%, transparent) 58%, transparent),
+    linear-gradient(180deg, color-mix(in srgb, var(--shade) 18%, transparent), transparent 35%, color-mix(in srgb, var(--shade) 45%, transparent));
 }
+
+html[dir="rtl"] .brand-hero-overlay { --shade-angle: 270deg; }
+
+.brand-hero-copy { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
 
 .brand-hero-inner {
   position: relative;
