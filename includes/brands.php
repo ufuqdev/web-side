@@ -347,13 +347,13 @@ function brand_mix_hex(string $hex, string $toward, float $amount): string
 function brand_theme_from_logo(string $logo): array
 {
     return [
-        'ink' => '#636363',
+        'ink' => '#242424',
         'accent' => '#898989',
         'accent_deep' => '#6e6e6e',
         'paper' => '#f2f2f2',
         'mist' => '#e6e6e6',
-        'hero' => '#636363',
-        'on_accent' => '#636363',
+        'hero' => '#242424',
+        'on_accent' => '#242424',
     ];
 }
 

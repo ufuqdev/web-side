@@ -38,13 +38,13 @@ function admin_header(string $title): void
     $user = e($_SESSION['admin_username'] ?? 'admin');
     echo '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">';
     echo '<title>' . e($title) . ' | UFUQ Admin</title>';
-    echo '<link rel="icon" href="../favicon.ico?v=mark" sizes="any">';
-    echo '<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png?v=mark">';
-    echo '<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png?v=mark">';
-    echo '<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=mark">';
+    echo '<link rel="icon" href="../favicon.ico?v=round" sizes="any">';
+    echo '<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png?v=round">';
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png?v=round">';
+    echo '<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=round">';
     echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
     echo '<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">';
-    echo '<link rel="stylesheet" href="../assets/css/admin.css?v=gray-636363">';
+    echo '<link rel="stylesheet" href="../assets/css/admin.css?v=ink-242424">';
     echo '</head><body class="admin-body"><aside class="admin-sidebar">';
     echo '<div class="admin-brand"><img src="../assets/img/logo-white.png" alt="UFUQ"><span>لوحة التحكم</span></div>';
     echo '<nav>';

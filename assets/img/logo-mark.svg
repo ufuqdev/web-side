@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" role="img" aria-label="UFUQ">
-  <g fill="#636363">
+  <g fill="#242424">
     <!-- Outer pillars -->
     <path d="M38 28 L62 28 L54 118 L30 118 Z"/>
     <path d="M138 28 L162 28 L170 118 L146 118 Z"/>
@@ -8,7 +8,7 @@
     <path d="M122 34 L128 48 L112 118 L100 118 Z"/>
     <path d="M122 34 L148 118 L128 118 L112 48 Z" opacity="0.35"/>
   </g>
-  <g fill="#636363" font-family="Arial Black, Arial, sans-serif" text-anchor="middle">
+  <g fill="#242424" font-family="Arial Black, Arial, sans-serif" text-anchor="middle">
     <text x="100" y="168" font-size="42" font-weight="700">#OAB</text>
     <text x="100" y="208" font-size="28" font-weight="700" letter-spacing="6">UFUQ</text>
   </g>
