@@ -15,8 +15,10 @@ function migrate_brands_schema(PDO $pdo): void
         'hero_image' => "TEXT NOT NULL DEFAULT ''",
         'website_url' => "TEXT NOT NULL DEFAULT ''",
         'instagram_url' => "TEXT NOT NULL DEFAULT ''",
+        'tiktok_url' => "TEXT NOT NULL DEFAULT ''",
         'x_url' => "TEXT NOT NULL DEFAULT ''",
         'branches_url' => "TEXT NOT NULL DEFAULT ''",
+        'is_wholesale' => 'INTEGER NOT NULL DEFAULT 0',
     ];
     foreach ($add as $name => $ddl) {
         if (!isset($cols[$name])) {
@@ -101,6 +103,27 @@ function brand_related_branches(array $brand): array
 function active_brands(): array
 {
     return db()->query('SELECT * FROM brands WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
+}
+
+function brand_is_wholesale(array $brand): bool
+{
+    return !empty($brand['is_wholesale']);
+}
+
+function wholesale_brands(): array
+{
+    return array_values(array_filter(active_brands(), 'brand_is_wholesale'));
+}
+
+/** Marks HINT and KIB as wholesale once, so later dashboard choices stay as saved. */
+function ensure_wholesale_brands(PDO $pdo): void
+{
+    if (setting_value($pdo, 'wholesale_brands_seeded') === '1') {
+        return;
+    }
+
+    $pdo->exec("UPDATE brands SET is_wholesale = 1 WHERE LOWER(TRIM(slug)) IN ('hint', 'kib') OR UPPER(TRIM(name)) IN ('HINT', 'KIB')");
+    upsert_setting($pdo, 'wholesale_brands_seeded', '1');
 }
 
 function ensure_portfolio_brands(PDO $pdo): void

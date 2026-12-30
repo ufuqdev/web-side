@@ -34,10 +34,14 @@ $about = field($brand, 'about');
 $hero = (string) ($brand['hero_image'] ?: ($gallery[0]['image'] ?? 'assets/img/gallery-1.jpg'));
 $logo = (string) ($brand['logo'] ?? '');
 $website = brand_href($brand['website_url'] ?: ($brand['url'] ?? ''));
-$brandSlug = strtolower(trim((string) ($brand['slug'] ?? '')));
-$isWholesaleBrand = in_array($brandSlug, ['hint', 'kib'], true);
-$wholesaleWhatsapp = 'https://wa.me/966553180027';
-$wholesalePhone = '+966 55 318 0027';
+$brandSocials = array_values(array_filter([
+    ['key' => 'instagram', 'label' => 'Instagram', 'url' => brand_href($brand['instagram_url'] ?? '')],
+    ['key' => 'tiktok', 'label' => 'TikTok', 'url' => brand_href($brand['tiktok_url'] ?? '')],
+    ['key' => 'x', 'label' => 'X', 'url' => brand_href($brand['x_url'] ?? '')],
+], static fn(array $item): bool => $item['url'] !== ''));
+$isWholesaleBrand = brand_is_wholesale($brand);
+$wholesaleEmail = 'sales@ufuq.co';
+$wholesaleMailto = 'mailto:' . $wholesaleEmail;
 $theme = brand_theme_from_logo($logo);
 $hqLat = maps_lat();
 $hqLng = maps_lng();
@@ -69,10 +73,7 @@ require __DIR__ . '/includes/header.php';
 <section class="brand-hero">
     <div class="brand-hero-media" style="--brand-hero-image: url('<?= e(upload_url($hero)) ?>')"></div>
     <div class="brand-hero-overlay"></div>
-    <?php if ($logo !== ''): ?>
-        <img class="brand-hero-watermark" src="<?= e(upload_url($logo)) ?>" alt="" aria-hidden="true">
-    <?php endif; ?>
-    <div class="container brand-hero-inner">
+    <div class="container brand-hero-inner<?= $brandSocials ? ' has-socials' : '' ?>">
         <div class="brand-hero-copy">
             <span class="brand-hero-kicker"><?= e(t('brand_page_kicker')) ?></span>
             <h1><?= e($brandName) ?></h1>
@@ -88,27 +89,35 @@ require __DIR__ . '/includes/header.php';
                         <a class="btn btn-ghost-light" href="#brand-branches"><?= e(t('brand_visit_branches')) ?></a>
                     <?php endif; ?>
                     <?php if ($isWholesaleBrand): ?>
-                        <a class="btn btn-whatsapp" href="<?= e($wholesaleWhatsapp) ?>" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg>
+                        <a class="btn btn-wholesale-mail" href="<?= e($wholesaleMailto) ?>">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
                             <span><?= e(t('wholesale_contact')) ?></span>
                         </a>
                     <?php endif; ?>
                 </div>
                 <?php if ($isWholesaleBrand): ?>
                     <p class="brand-wholesale-contact">
-                        <?= e(t('wholesale_manager')) ?>
-                        <a href="<?= e($wholesaleWhatsapp) ?>" target="_blank" rel="noopener" dir="ltr"><?= e($wholesalePhone) ?></a>
+                        <?= e(t('wholesale_email')) ?>
+                        <a href="<?= e($wholesaleMailto) ?>" dir="ltr"><?= e($wholesaleEmail) ?></a>
                     </p>
                 <?php endif; ?>
             <?php endif; ?>
         </div>
-        <div class="brand-hero-logo">
-            <?php if ($logo !== ''): ?>
-                <img src="<?= e(upload_url($logo)) ?>" alt="<?= e($brandName) ?>" data-brand-logo>
-            <?php else: ?>
-                <span><?= e($brandName) ?></span>
-            <?php endif; ?>
-        </div>
+        <?php if ($brandSocials): ?>
+            <div class="brand-hero-socials" aria-label="<?= $lang === 'ar' ? 'حسابات التواصل' : 'Social accounts' ?>">
+                <?php foreach ($brandSocials as $social): ?>
+                    <a href="<?= e($social['url']) ?>" target="_blank" rel="noopener" aria-label="<?= e($social['label']) ?>" title="<?= e($social['label']) ?>">
+                        <?php if ($social['key'] === 'instagram'): ?>
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+                        <?php elseif ($social['key'] === 'tiktok'): ?>
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14.5 3c.4 2.6 1.9 4.4 4.5 4.7v3.1c-1.5 0-2.9-.5-4.1-1.3v6.7c0 3.5-2.8 6.3-6.3 6.3S2.3 19.7 2.3 16.2 5.1 9.9 8.6 9.9c.4 0 .8 0 1.2.1v3.2c-.4-.1-.8-.2-1.2-.2-1.8 0-3.2 1.4-3.2 3.2s1.4 3.2 3.2 3.2 3.2-1.4 3.2-3.2V3h2.7z"/></svg>
+                        <?php else: ?>
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        <?php endif; ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
 
@@ -117,7 +126,7 @@ require __DIR__ . '/includes/header.php';
     <div class="container brand-story-layout<?= $photoCount === 0 ? ' is-text-only' : '' ?>">
         <div class="brand-story-text<?= $photoCount > 4 ? ' is-sticky' : '' ?>">
             <?php if ($logo !== ''): ?>
-                <img class="brand-story-logo" src="<?= e(upload_url($logo)) ?>" alt="">
+                <img class="brand-story-logo" src="<?= e(upload_url($logo)) ?>" alt="" data-brand-logo>
             <?php endif; ?>
             <header class="section-head">
                 <h2><?= e(sprintf(t('brand_about_title'), $brandName)) ?></h2>

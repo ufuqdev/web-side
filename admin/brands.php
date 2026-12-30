@@ -49,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $url = brand_href($_POST['url'] ?? '');
     $website = brand_href($_POST['website_url'] ?? '');
     $instagram = brand_href($_POST['instagram_url'] ?? '');
+    $tiktok = brand_href($_POST['tiktok_url'] ?? '');
     $xUrl = brand_href($_POST['x_url'] ?? '');
     $branchesUrl = brand_href($_POST['branches_url'] ?? '');
     $taglineAr = trim((string) ($_POST['tagline_ar'] ?? ''));
@@ -57,6 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $aboutEn = trim((string) ($_POST['about_en'] ?? ''));
     $sort = (int) ($_POST['sort_order'] ?? 0);
     $active = isset($_POST['is_active']) ? 1 : 0;
+    $wholesale = isset($_POST['is_wholesale']) ? 1 : 0;
 
     if ($id > 0) {
         $current = $pdo->prepare('SELECT logo, hero_image FROM brands WHERE id = ?');
@@ -64,13 +66,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $existing = $current->fetch() ?: ['logo' => '', 'hero_image' => ''];
         $logoValue = $logo ?: (string) $existing['logo'];
         $heroValue = $hero ?: (string) $existing['hero_image'];
-        $pdo->prepare('UPDATE brands SET name=?, name_ar=?, name_en=?, slug=?, url=?, website_url=?, instagram_url=?, x_url=?, branches_url=?, tagline_ar=?, tagline_en=?, about_ar=?, about_en=?, sort_order=?, is_active=?, logo=?, hero_image=? WHERE id=?')
-            ->execute([$name, $nameAr, $nameEn, $slug, $url, $website, $instagram, $xUrl, $branchesUrl, $taglineAr, $taglineEn, $aboutAr, $aboutEn, $sort, $active, $logoValue, $heroValue, $id]);
+        $pdo->prepare('UPDATE brands SET name=?, name_ar=?, name_en=?, slug=?, url=?, website_url=?, instagram_url=?, tiktok_url=?, x_url=?, branches_url=?, tagline_ar=?, tagline_en=?, about_ar=?, about_en=?, sort_order=?, is_active=?, is_wholesale=?, logo=?, hero_image=? WHERE id=?')
+            ->execute([$name, $nameAr, $nameEn, $slug, $url, $website, $instagram, $tiktok, $xUrl, $branchesUrl, $taglineAr, $taglineEn, $aboutAr, $aboutEn, $sort, $active, $wholesale, $logoValue, $heroValue, $id]);
         $brandId = $id;
         flash_set('success', 'تم تحديث العلامة');
     } else {
-        $pdo->prepare('INSERT INTO brands (name, name_ar, name_en, slug, url, website_url, instagram_url, x_url, branches_url, tagline_ar, tagline_en, about_ar, about_en, sort_order, is_active, logo, hero_image) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-            ->execute([$name, $nameAr ?: $name, $nameEn ?: $name, $slug, $url, $website, $instagram, $xUrl, $branchesUrl, $taglineAr, $taglineEn, $aboutAr, $aboutEn, $sort, $active, $logo ?: '', $hero ?: '']);
+        $pdo->prepare('INSERT INTO brands (name, name_ar, name_en, slug, url, website_url, instagram_url, tiktok_url, x_url, branches_url, tagline_ar, tagline_en, about_ar, about_en, sort_order, is_active, is_wholesale, logo, hero_image) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+            ->execute([$name, $nameAr ?: $name, $nameEn ?: $name, $slug, $url, $website, $instagram, $tiktok, $xUrl, $branchesUrl, $taglineAr, $taglineEn, $aboutAr, $aboutEn, $sort, $active, $wholesale, $logo ?: '', $hero ?: '']);
         $brandId = (int) $pdo->lastInsertId();
         flash_set('success', 'تمت إضافة العلامة');
     }
@@ -115,6 +117,7 @@ flash_show();
         <label>رابط الموقع<input type="text" name="website_url" value="<?= e($edit['website_url'] ?? ($edit['url'] ?? '')) ?>" placeholder="https://example.com" inputmode="url"></label>
         <label>رابط خارجي قديم<input type="text" name="url" value="<?= e(($edit['url'] ?? '') === '#' ? '' : ($edit['url'] ?? '')) ?>" placeholder="https://example.com" inputmode="url"></label>
         <label>Instagram<input type="text" name="instagram_url" value="<?= e($edit['instagram_url'] ?? '') ?>" placeholder="https://instagram.com/..." inputmode="url"></label>
+        <label>TikTok<input type="text" name="tiktok_url" value="<?= e($edit['tiktok_url'] ?? '') ?>" placeholder="https://tiktok.com/..." inputmode="url"></label>
         <label>X<input type="text" name="x_url" value="<?= e($edit['x_url'] ?? '') ?>" placeholder="https://x.com/..." inputmode="url"></label>
         <label>رابط الفروع<input type="text" name="branches_url" value="<?= e($edit['branches_url'] ?? '') ?>" placeholder="https://maps.google.com/..." inputmode="url"></label>
         <label>الترتيب<input type="number" name="sort_order" value="<?= e((string) ($edit['sort_order'] ?? 0)) ?>"></label>
@@ -128,6 +131,7 @@ flash_show();
             </div>
         <?php endif; ?>
         <label><span><input type="checkbox" name="is_active" <?= !isset($edit) || !empty($edit['is_active']) ? 'checked' : '' ?>> نشط</span></label>
+        <label><span><input type="checkbox" name="is_wholesale" <?= !empty($edit['is_wholesale']) ? 'checked' : '' ?>> تظهر في قائمة الجملة</span></label>
         <?php if ($galleryRows): ?>
             <div class="full">
                 <strong>معرض العلامة</strong>
@@ -155,7 +159,7 @@ flash_show();
     <h2>العلامات</h2>
     <div class="table-wrap">
         <table>
-            <thead><tr><th>شعار</th><th>الاسم</th><th>الصفحة</th><th>الترتيب</th><th>الحالة</th><th></th></tr></thead>
+            <thead><tr><th>شعار</th><th>الاسم</th><th>الصفحة</th><th>الترتيب</th><th>الحالة</th><th>الجملة</th><th></th></tr></thead>
             <tbody>
             <?php foreach ($rows as $row): ?>
                 <tr>
@@ -164,6 +168,7 @@ flash_show();
                     <td><?php if (!empty($row['slug'])): ?><a href="../brand.php?slug=<?= e(urlencode((string) $row['slug'])) ?>" target="_blank"><?= e($row['slug']) ?></a><?php else: ?>—<?php endif; ?></td>
                     <td><?= (int) $row['sort_order'] ?></td>
                     <td><span class="badge <?= $row['is_active'] ? 'badge-on' : 'badge-off' ?>"><?= $row['is_active'] ? 'نشط' : 'موقوف' ?></span></td>
+                    <td><span class="badge <?= !empty($row['is_wholesale']) ? 'badge-on' : 'badge-off' ?>"><?= !empty($row['is_wholesale']) ? 'جملة' : '—' ?></span></td>
                     <td class="actions">
                         <a class="btn btn-sm btn-ghost" href="?edit=<?= (int) $row['id'] ?>">تعديل</a>
                         <a class="btn btn-sm btn-danger" href="?delete=<?= (int) $row['id'] ?>" onclick="return confirm('حذف؟')">حذف</a>

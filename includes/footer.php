@@ -1,12 +1,16 @@
 <?php
 $lang = current_lang();
 $siteName = setting('site_name_' . $lang, 'UFUQ');
-$year = date('Y');
+$year = '2027';
 ?>
 </main>
 <footer class="site-footer">
     <div class="footer-bottom">
         <div class="container">
+            <nav class="footer-links" aria-label="<?= e($lang === 'ar' ? 'روابط قانونية' : 'Legal links') ?>">
+                <a href="<?= e(url('privacy.php')) ?>"><?= e(t('footer_privacy')) ?></a>
+                <a href="<?= e(url('policies.php')) ?>"><?= e(t('footer_policies')) ?></a>
+            </nav>
             <p>&copy; <?= e($year) ?> <?= e($siteName) ?>. <?= e(t('rights')) ?>.</p>
         </div>
     </div>

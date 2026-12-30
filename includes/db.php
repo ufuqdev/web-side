@@ -48,8 +48,10 @@ function init_database(): void
             hero_image TEXT NOT NULL DEFAULT '',
             website_url TEXT NOT NULL DEFAULT '',
             instagram_url TEXT NOT NULL DEFAULT '',
+            tiktok_url TEXT NOT NULL DEFAULT '',
             x_url TEXT NOT NULL DEFAULT '',
-            branches_url TEXT NOT NULL DEFAULT ''
+            branches_url TEXT NOT NULL DEFAULT '',
+            is_wholesale INTEGER NOT NULL DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS brand_gallery (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -123,6 +125,7 @@ function init_database(): void
     seed_certificates($pdo);
     ensure_quality_certificates($pdo);
     ensure_goals($pdo);
+    ensure_al_horouf_spelling($pdo);
 
     $count = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
     if ($count === 0) {
@@ -131,6 +134,7 @@ function init_database(): void
 
     ensure_portfolio_brands($pdo);
     sync_brand_pages($pdo);
+    ensure_wholesale_brands($pdo);
 
     sync_headquarters($pdo);
     sync_meltwater_branches($pdo);
@@ -326,9 +330,9 @@ function seed_database(PDO $pdo): void
 
     $settings = [
         'site_name_ar' => 'أفق الحروف التجارية',
-        'site_name_en' => 'Ufuq Al-Horouf Trading',
+        'site_name_en' => 'Ufuq Al Horouf Trading',
         'about_ar' => 'أفق الحروف شركة تجارية رائدة تجمع تحت مظلتها علامات تجارية متميزة، وتقدّم حلول هوية وتسويق وإدارة علامات بمعايير عالية الجودة والاحترافية.',
-        'about_en' => 'Ufuq Al-Horouf is a leading trading company that unites distinguished brands under one umbrella, delivering identity, marketing, and brand management solutions with high standards of quality and professionalism.',
+        'about_en' => 'Ufuq Al Horouf is a leading trading company that unites distinguished brands under one umbrella, delivering identity, marketing, and brand management solutions with high standards of quality and professionalism.',
         'phone' => '+966 16 325 2627',
         'email' => 'info@ufuq.sa',
         'address_ar' => 'طريق الملك عبدالله بن عبدالعزيز، حي الريان، بريدة 52382',
@@ -498,6 +502,31 @@ function ensure_quality_certificates(PDO $pdo): void
         }
     }
     upsert_setting($pdo, 'quality_certificates_added', '1');
+}
+
+/** Normalizes the English company name to Ufuq Al Horouf. */
+function ensure_al_horouf_spelling(PDO $pdo): void
+{
+    if (setting_value($pdo, 'al_horouf_spelling_v2') === '1') {
+        return;
+    }
+
+    $replace = static function (string $value): string {
+        return str_replace(
+            ['Al-Huroof', 'Al-Horouf', 'Al Huroof', 'AL-HOROUF', 'AL-HUROOF'],
+            'Al Horouf',
+            $value
+        );
+    };
+
+    foreach ($pdo->query('SELECT key, value FROM settings')->fetchAll() as $row) {
+        $updated = $replace((string) $row['value']);
+        if ($updated !== $row['value']) {
+            upsert_setting($pdo, (string) $row['key'], $updated);
+        }
+    }
+
+    upsert_setting($pdo, 'al_horouf_spelling_v2', '1');
 }
 
 init_database();
