@@ -6,7 +6,7 @@ require_admin();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $keys = [
-        'phone', 'whatsapp', 'email', 'address_ar', 'address_en',
+        'phone', 'whatsapp', 'email', 'wholesale_whatsapp', 'wholesale_email', 'address_ar', 'address_en',
         'social_instagram', 'social_twitter', 'social_linkedin',
         'map_lat', 'map_lng', 'maps_url',
         'hours_ar', 'hours_en',
@@ -28,6 +28,8 @@ flash_show();
         <label>الهاتف<input type="text" name="phone" value="<?= e(setting('phone', '')) ?>"></label>
         <label>رقم الواتساب (اتركه فارغاً لإخفاء الزر)<input type="text" name="whatsapp" dir="ltr" placeholder="9665XXXXXXXX" value="<?= e(setting('whatsapp', '')) ?>"></label>
         <label>البريد<input type="email" name="email" value="<?= e(setting('email', '')) ?>"></label>
+        <label>واتساب الجملة<input type="text" name="wholesale_whatsapp" dir="ltr" placeholder="9665XXXXXXXX" value="<?= e(setting('wholesale_whatsapp', '')) ?>"></label>
+        <label>بريد الجملة<input type="email" name="wholesale_email" dir="ltr" value="<?= e(setting('wholesale_email', '')) ?>"></label>
         <label class="full">العنوان عربي<textarea name="address_ar" rows="2"><?= e(setting('address_ar', '')) ?></textarea></label>
         <label class="full">العنوان English<textarea name="address_en" rows="2"><?= e(setting('address_en', '')) ?></textarea></label>
         <label>Instagram<input type="url" name="social_instagram" value="<?= e(setting('social_instagram', '')) ?>"></label>

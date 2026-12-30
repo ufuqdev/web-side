@@ -88,6 +88,26 @@ function whatsapp_url(): string
     return $number !== '' ? 'https://wa.me/' . $number : '';
 }
 
+function wholesale_whatsapp_url(): string
+{
+    $number = strtr((string) setting('wholesale_whatsapp', ''), [
+        '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+        '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+    ]);
+    $number = preg_replace('/\D+/', '', $number);
+    if (str_starts_with($number, '00')) {
+        $number = substr($number, 2);
+    } elseif (preg_match('/^0?5\d{8}$/', $number)) {
+        $number = '966' . ltrim($number, '0');
+    }
+    return $number !== '' ? 'https://wa.me/' . $number : '';
+}
+
+function wholesale_email(): string
+{
+    return trim((string) setting('wholesale_email', ''));
+}
+
 function maps_lat(): float
 {
     $lat = (float) setting('map_lat', '26.4055718');

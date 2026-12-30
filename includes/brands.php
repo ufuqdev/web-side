@@ -18,6 +18,7 @@ function migrate_brands_schema(PDO $pdo): void
         'tiktok_url' => "TEXT NOT NULL DEFAULT ''",
         'x_url' => "TEXT NOT NULL DEFAULT ''",
         'branches_url' => "TEXT NOT NULL DEFAULT ''",
+        'catalog_url' => "TEXT NOT NULL DEFAULT ''",
         'is_wholesale' => 'INTEGER NOT NULL DEFAULT 0',
     ];
     foreach ($add as $name => $ddl) {
@@ -124,6 +125,16 @@ function ensure_wholesale_brands(PDO $pdo): void
 
     $pdo->exec("UPDATE brands SET is_wholesale = 1 WHERE LOWER(TRIM(slug)) IN ('hint', 'kib') OR UPPER(TRIM(name)) IN ('HINT', 'KIB')");
     upsert_setting($pdo, 'wholesale_brands_seeded', '1');
+}
+
+function ensure_wholesale_contacts(PDO $pdo): void
+{
+    if (setting_value($pdo, 'wholesale_whatsapp') === null) {
+        upsert_setting($pdo, 'wholesale_whatsapp', '966553180027');
+    }
+    if (setting_value($pdo, 'wholesale_email') === null) {
+        upsert_setting($pdo, 'wholesale_email', 'sales@ufuq.co');
+    }
 }
 
 function ensure_portfolio_brands(PDO $pdo): void
@@ -336,13 +347,13 @@ function brand_mix_hex(string $hex, string $toward, float $amount): string
 function brand_theme_from_logo(string $logo): array
 {
     return [
-        'ink' => '#1c1c1c',
+        'ink' => '#636363',
         'accent' => '#898989',
         'accent_deep' => '#6e6e6e',
         'paper' => '#f2f2f2',
         'mist' => '#e6e6e6',
-        'hero' => '#111111',
-        'on_accent' => '#141414',
+        'hero' => '#636363',
+        'on_accent' => '#636363',
     ];
 }
 

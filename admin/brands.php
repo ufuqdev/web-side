@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tiktok = brand_href($_POST['tiktok_url'] ?? '');
     $xUrl = brand_href($_POST['x_url'] ?? '');
     $branchesUrl = brand_href($_POST['branches_url'] ?? '');
+    $catalogUrl = brand_href($_POST['catalog_url'] ?? '');
     $taglineAr = trim((string) ($_POST['tagline_ar'] ?? ''));
     $taglineEn = trim((string) ($_POST['tagline_en'] ?? ''));
     $aboutAr = trim((string) ($_POST['about_ar'] ?? ''));
@@ -66,13 +67,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $existing = $current->fetch() ?: ['logo' => '', 'hero_image' => ''];
         $logoValue = $logo ?: (string) $existing['logo'];
         $heroValue = $hero ?: (string) $existing['hero_image'];
-        $pdo->prepare('UPDATE brands SET name=?, name_ar=?, name_en=?, slug=?, url=?, website_url=?, instagram_url=?, tiktok_url=?, x_url=?, branches_url=?, tagline_ar=?, tagline_en=?, about_ar=?, about_en=?, sort_order=?, is_active=?, is_wholesale=?, logo=?, hero_image=? WHERE id=?')
-            ->execute([$name, $nameAr, $nameEn, $slug, $url, $website, $instagram, $tiktok, $xUrl, $branchesUrl, $taglineAr, $taglineEn, $aboutAr, $aboutEn, $sort, $active, $wholesale, $logoValue, $heroValue, $id]);
+        $pdo->prepare('UPDATE brands SET name=?, name_ar=?, name_en=?, slug=?, url=?, website_url=?, instagram_url=?, tiktok_url=?, x_url=?, branches_url=?, catalog_url=?, tagline_ar=?, tagline_en=?, about_ar=?, about_en=?, sort_order=?, is_active=?, is_wholesale=?, logo=?, hero_image=? WHERE id=?')
+            ->execute([$name, $nameAr, $nameEn, $slug, $url, $website, $instagram, $tiktok, $xUrl, $branchesUrl, $catalogUrl, $taglineAr, $taglineEn, $aboutAr, $aboutEn, $sort, $active, $wholesale, $logoValue, $heroValue, $id]);
         $brandId = $id;
         flash_set('success', 'تم تحديث العلامة');
     } else {
-        $pdo->prepare('INSERT INTO brands (name, name_ar, name_en, slug, url, website_url, instagram_url, tiktok_url, x_url, branches_url, tagline_ar, tagline_en, about_ar, about_en, sort_order, is_active, is_wholesale, logo, hero_image) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-            ->execute([$name, $nameAr ?: $name, $nameEn ?: $name, $slug, $url, $website, $instagram, $tiktok, $xUrl, $branchesUrl, $taglineAr, $taglineEn, $aboutAr, $aboutEn, $sort, $active, $wholesale, $logo ?: '', $hero ?: '']);
+        $pdo->prepare('INSERT INTO brands (name, name_ar, name_en, slug, url, website_url, instagram_url, tiktok_url, x_url, branches_url, catalog_url, tagline_ar, tagline_en, about_ar, about_en, sort_order, is_active, is_wholesale, logo, hero_image) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+            ->execute([$name, $nameAr ?: $name, $nameEn ?: $name, $slug, $url, $website, $instagram, $tiktok, $xUrl, $branchesUrl, $catalogUrl, $taglineAr, $taglineEn, $aboutAr, $aboutEn, $sort, $active, $wholesale, $logo ?: '', $hero ?: '']);
         $brandId = (int) $pdo->lastInsertId();
         flash_set('success', 'تمت إضافة العلامة');
     }
@@ -120,6 +121,7 @@ flash_show();
         <label>TikTok<input type="text" name="tiktok_url" value="<?= e($edit['tiktok_url'] ?? '') ?>" placeholder="https://tiktok.com/..." inputmode="url"></label>
         <label>X<input type="text" name="x_url" value="<?= e($edit['x_url'] ?? '') ?>" placeholder="https://x.com/..." inputmode="url"></label>
         <label>رابط الفروع<input type="text" name="branches_url" value="<?= e($edit['branches_url'] ?? '') ?>" placeholder="https://maps.google.com/..." inputmode="url"></label>
+        <label>رابط الكتالوج<input type="text" name="catalog_url" value="<?= e($edit['catalog_url'] ?? '') ?>" placeholder="https://..." inputmode="url"></label>
         <label>الترتيب<input type="number" name="sort_order" value="<?= e((string) ($edit['sort_order'] ?? 0)) ?>"></label>
         <label>الشعار<input type="file" name="logo" accept="image/*"></label>
         <label>صورة الغلاف<input type="file" name="hero_image" accept="image/*"></label>

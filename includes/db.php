@@ -51,6 +51,7 @@ function init_database(): void
             tiktok_url TEXT NOT NULL DEFAULT '',
             x_url TEXT NOT NULL DEFAULT '',
             branches_url TEXT NOT NULL DEFAULT '',
+            catalog_url TEXT NOT NULL DEFAULT '',
             is_wholesale INTEGER NOT NULL DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS brand_gallery (
@@ -135,6 +136,7 @@ function init_database(): void
     ensure_portfolio_brands($pdo);
     sync_brand_pages($pdo);
     ensure_wholesale_brands($pdo);
+    ensure_wholesale_contacts($pdo);
 
     sync_headquarters($pdo);
     sync_meltwater_branches($pdo);

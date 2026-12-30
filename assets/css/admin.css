@@ -1,6 +1,6 @@
 :root {
-  --charcoal: #2c2c2c;
-  --ink: #1a1a1a;
+  --charcoal: #636363;
+  --ink: #636363;
   --fog: #e8e8e8;
   --paper: #f5f5f5;
   --white: #fff;
@@ -9,7 +9,7 @@
   --muted: #6b6b6b;
   --ok: #2f6b4f;
   --danger: #b33a3a;
-  --sidebar: #1f1f1f;
+  --sidebar: #636363;
 }
 
 * { box-sizing: border-box; }
