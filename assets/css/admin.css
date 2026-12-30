@@ -16,7 +16,7 @@
 
 body.admin-body {
   margin: 0;
-  font-family: "Cairo", sans-serif;
+  font-family: "Tajawal", sans-serif;
   background: var(--paper);
   color: var(--charcoal);
   display: grid;
@@ -204,6 +204,7 @@ textarea:focus {
   min-height: 2.5rem;
   padding: 0.55rem 1rem;
   border: 1px solid transparent;
+  border-radius: 0.6rem;
   background: var(--charcoal);
   color: var(--white);
   font: inherit;
@@ -213,6 +214,15 @@ textarea:focus {
 }
 
 .btn:hover { opacity: 0.92; }
+
+input[type="file"]::file-selector-button {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--white);
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
 
 .btn-accent { background: var(--accent); color: var(--ink); }
 .btn-danger { background: var(--danger); }
@@ -241,7 +251,7 @@ textarea:focus {
   background:
     radial-gradient(700px 400px at 20% 0%, rgba(196,165,116,.15), transparent 60%),
     linear-gradient(160deg, #f7f7f7, #eaeaea);
-  font-family: "Cairo", sans-serif;
+  font-family: "Tajawal", sans-serif;
   margin: 0;
 }
 

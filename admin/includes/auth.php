@@ -43,8 +43,8 @@ function admin_header(string $title): void
     echo '<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png?v=round">';
     echo '<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=round">';
     echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
-    echo '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">';
-    echo '<link rel="stylesheet" href="../assets/css/admin.css">';
+    echo '<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">';
+    echo '<link rel="stylesheet" href="../assets/css/admin.css?v=tajawal">';
     echo '</head><body class="admin-body"><aside class="admin-sidebar">';
     echo '<div class="admin-brand"><img src="../assets/img/logo-white.png" alt="UFUQ"><span>لوحة التحكم</span></div>';
     echo '<nav>';

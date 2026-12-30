@@ -22,9 +22,9 @@ $bodyStyle = trim((string) ($bodyStyle ?? ''));
     <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>?v=round">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=wholesale-contact-both">
+    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=tajawal">
 </head>
 <body<?= $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : '' ?><?= $bodyStyle !== '' ? ' style="' . e($bodyStyle) . '"' : '' ?>>
 <header class="site-header" id="top">
@@ -81,7 +81,6 @@ $bodyStyle = trim((string) ($bodyStyle ?? ''));
             <a href="<?= e(url('gallery.php')) ?>"><?= e(t('nav_gallery')) ?></a>
             <a href="<?= e(page_section_url('contact')) ?>"><?= e(t('nav_contact')) ?></a>
             <a href="<?= e('https://www.jisr.net/ar/goodfood-corporation/careers-page?host=1&id=21b99eb8-a6c3-4c81-9e96-c6853c7a90a1') ?>" target="_blank" rel="noopener"><?= e(t('nav_certificates')) ?></a>
-            <a href="https://survey.ufuq.co" target="_blank" rel="noopener"><?= e(t('nav_services')) ?></a>
             <div class="lang-switch" role="group" aria-label="Language">
                 <a class="<?= $lang === 'ar' ? 'active' : '' ?>" href="<?= e(lang_switch_url('ar')) ?>">عربي</a>
                 <a class="<?= $lang === 'en' ? 'active' : '' ?>" href="<?= e(lang_switch_url('en')) ?>">EN</a>

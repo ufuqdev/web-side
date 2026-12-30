@@ -27,6 +27,6 @@ $year = '2027';
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="<?= e(url('assets/js/main.js')) ?>?v=wholesale-1"></script>
+<script src="<?= e(url('assets/js/main.js')) ?>?v=gray-theme-898989"></script>
 </body>
 </html>

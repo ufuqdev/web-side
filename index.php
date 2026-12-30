@@ -289,22 +289,31 @@ require __DIR__ . '/includes/header.php';
             <h2><?= e(t('location_title')) ?></h2>
             <?php if ($sub = section_text('location_sub')): ?><p><?= e($sub) ?></p><?php endif; ?>
         </header>
-        <div class="location-layout">
-            <aside class="location-card">
+        <div class="contact-shell location-layout">
+            <aside class="contact-panel location-card">
                 <span class="location-kicker"><?= e(t('location_hq')) ?></span>
                 <h3><?= e(setting('site_name_' . $lang, $hqName)) ?></h3>
-                <ul class="location-meta">
+                <ul class="contact-cards">
                     <li>
-                        <small><?= e(t('address_label')) ?></small>
-                        <a href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e(setting('address_' . $lang, '')) ?></a>
+                        <span class="contact-ico pin" aria-hidden="true"></span>
+                        <div>
+                            <small><?= e(t('address_label')) ?></small>
+                            <a href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e(setting('address_' . $lang, '')) ?></a>
+                        </div>
                     </li>
                     <li>
-                        <small><?= e(t('phone_label')) ?></small>
-                        <a href="tel:<?= e(preg_replace('/\s+/', '', (string) setting('phone', ''))) ?>"><?= e(setting('phone', '')) ?></a>
+                        <span class="contact-ico" aria-hidden="true"></span>
+                        <div>
+                            <small><?= e(t('phone_label')) ?></small>
+                            <a href="tel:<?= e(preg_replace('/\s+/', '', (string) setting('phone', ''))) ?>"><?= e(setting('phone', '')) ?></a>
+                        </div>
                     </li>
                     <li>
-                        <small><?= e(t('hours_label')) ?></small>
-                        <strong><?= e($hours) ?></strong>
+                        <span class="contact-ico clock" aria-hidden="true"></span>
+                        <div>
+                            <small><?= e(t('hours_label')) ?></small>
+                            <strong><?= e($hours) ?></strong>
+                        </div>
                     </li>
                 </ul>
                 <div class="location-actions">

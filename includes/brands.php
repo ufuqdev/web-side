@@ -335,125 +335,14 @@ function brand_mix_hex(string $hex, string $toward, float $amount): string
 
 function brand_theme_from_logo(string $logo): array
 {
-    $theme = [
-        'ink' => '#1c1c1c',
-        'accent' => '#3a3a3a',
-        'accent_deep' => '#222222',
-        'paper' => '#f4f4f2',
-        'mist' => '#ececea',
-        'hero' => '#111111',
-        'on_accent' => '#ffffff',
-    ];
-
-    $path = brand_logo_fs_path($logo);
-    if ($path === '' || !is_file($path) || !function_exists('imagecreatefromstring')) {
-        return $theme;
-    }
-
-    $raw = @file_get_contents($path);
-    $img = $raw !== false ? @imagecreatefromstring($raw) : false;
-    if (!$img) {
-        return $theme;
-    }
-
-    $width = imagesx($img);
-    $height = imagesy($img);
-    $stepX = max(1, (int) floor($width / 56));
-    $stepY = max(1, (int) floor($height / 56));
-    $buckets = [];
-    $bg = ['n' => 0, 'r' => 0, 'g' => 0, 'b' => 0];
-
-    for ($y = 0; $y < $height; $y += $stepY) {
-        for ($x = 0; $x < $width; $x += $stepX) {
-            $rgba = imagecolorat($img, $x, $y);
-            $alpha = ($rgba & 0x7F000000) >> 24;
-            $r = ($rgba >> 16) & 0xFF;
-            $g = ($rgba >> 8) & 0xFF;
-            $b = $rgba & 0xFF;
-            if ($alpha > 96) {
-                continue;
-            }
-            $lum = (0.2126 * $r) + (0.7152 * $g) + (0.0722 * $b);
-            if ($lum >= 238) {
-                $bg['n']++;
-                $bg['r'] += $r;
-                $bg['g'] += $g;
-                $bg['b'] += $b;
-                continue;
-            }
-            $key = ((int) ($r / 18)) . '-' . ((int) ($g / 18)) . '-' . ((int) ($b / 18));
-            if (!isset($buckets[$key])) {
-                $buckets[$key] = ['n' => 0, 'r' => 0, 'g' => 0, 'b' => 0, 'lum' => 0.0, 'sat' => 0.0];
-            }
-            $max = max($r, $g, $b);
-            $min = min($r, $g, $b);
-            $buckets[$key]['n']++;
-            $buckets[$key]['r'] += $r;
-            $buckets[$key]['g'] += $g;
-            $buckets[$key]['b'] += $b;
-            $buckets[$key]['lum'] += $lum;
-            $buckets[$key]['sat'] += $max === 0 ? 0 : (($max - $min) / $max);
-        }
-    }
-    imagedestroy($img);
-
-    if (!$buckets) {
-        return $theme;
-    }
-
-    $colors = [];
-    foreach ($buckets as $bucket) {
-        $n = max(1, $bucket['n']);
-        $colors[] = [
-            'n' => $bucket['n'],
-            'r' => (int) round($bucket['r'] / $n),
-            'g' => (int) round($bucket['g'] / $n),
-            'b' => (int) round($bucket['b'] / $n),
-            'lum' => $bucket['lum'] / $n,
-            'sat' => $bucket['sat'] / $n,
-        ];
-    }
-
-    usort($colors, static fn(array $a, array $b): int => $b['n'] <=> $a['n']);
-    $ink = $colors[0];
-    foreach ($colors as $color) {
-        if ($color['lum'] < $ink['lum'] && $color['n'] >= max(2, (int) ($colors[0]['n'] * 0.18))) {
-            $ink = $color;
-        }
-    }
-
-    $accent = $ink;
-    foreach ($colors as $color) {
-        if ($color['sat'] > $accent['sat'] + 0.08 && $color['lum'] > 28 && $color['lum'] < 220) {
-            $accent = $color;
-        }
-    }
-    if ($accent['sat'] < 0.12) {
-        $accent = [
-            'r' => min(255, $ink['r'] + 28),
-            'g' => min(255, $ink['g'] + 28),
-            'b' => min(255, $ink['b'] + 28),
-            'lum' => min(255, $ink['lum'] + 28),
-        ];
-    }
-
-    $paper = $bg['n'] > 0
-        ? brand_hex((int) round($bg['r'] / $bg['n']), (int) round($bg['g'] / $bg['n']), (int) round($bg['b'] / $bg['n']))
-        : '#f4f4f2';
-    $paper = brand_mix_hex($paper, '#ffffff', 0.18);
-
-    $inkHex = brand_hex($ink['r'], $ink['g'], $ink['b']);
-    $accentHex = brand_hex((int) $accent['r'], (int) $accent['g'], (int) $accent['b']);
-    $accentLum = (0.2126 * $accent['r']) + (0.7152 * $accent['g']) + (0.0722 * $accent['b']);
-
     return [
-        'ink' => $inkHex,
-        'accent' => $accentHex,
-        'accent_deep' => brand_mix_hex($accentHex, '#000000', 0.22),
-        'paper' => $paper,
-        'mist' => brand_mix_hex($paper, $inkHex, 0.08),
-        'hero' => brand_mix_hex($inkHex, '#000000', 0.28),
-        'on_accent' => $accentLum > 168 ? '#141414' : '#ffffff',
+        'ink' => '#1c1c1c',
+        'accent' => '#898989',
+        'accent_deep' => '#6e6e6e',
+        'paper' => '#f2f2f2',
+        'mist' => '#e6e6e6',
+        'hero' => '#111111',
+        'on_accent' => '#141414',
     ];
 }
 
