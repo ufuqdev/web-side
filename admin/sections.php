@@ -16,7 +16,7 @@ $groups = [
         'location_sub' => 'موقعنا',
         'contact_sub' => 'تواصل معنا',
         'contact_panel_text' => 'تواصل معنا — نص البطاقة',
-        'certificates_sub' => 'شهاداتنا',
+        'certificates_sub' => 'اعتماداتنا',
         'gallery_sub' => 'المعرض',
     ],
     'صفحة العلامة (لكل العلامات)' => [

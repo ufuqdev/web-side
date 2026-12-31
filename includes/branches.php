@@ -170,7 +170,7 @@ function import_meltwater_branches(PDO $pdo, bool $onlyMissing = true): int
         return 0;
     }
 
-    $existing = [];
+    $existing = deleted_branch_keys($pdo);
     foreach ($pdo->query("SELECT source_key FROM branches WHERE source_key <> ''")->fetchAll() as $item) {
         $existing[(string) $item['source_key']] = true;
     }
@@ -213,6 +213,37 @@ function import_meltwater_branches(PDO $pdo, bool $onlyMissing = true): int
     }
 
     return $imported;
+}
+
+function deleted_branch_keys(PDO $pdo): array
+{
+    $raw = setting_value($pdo, 'deleted_branch_keys');
+    $keys = $raw ? json_decode($raw, true) : [];
+    if (!is_array($keys)) {
+        return [];
+    }
+    $clean = [];
+    foreach ($keys as $key) {
+        $key = trim((string) $key);
+        if ($key !== '') {
+            $clean[$key] = true;
+        }
+    }
+    return $clean;
+}
+
+function remember_deleted_branch(PDO $pdo, array $branch): void
+{
+    $key = trim((string) ($branch['source_key'] ?? ''));
+    if ($key === '' && (($branch['kind'] ?? '') === 'hq')) {
+        $key = 'hq';
+    }
+    if ($key === '') {
+        return;
+    }
+    $keys = deleted_branch_keys($pdo);
+    $keys[$key] = true;
+    upsert_setting($pdo, 'deleted_branch_keys', json_encode(array_keys($keys), JSON_UNESCAPED_UNICODE));
 }
 
 function branch_regions(array $branches, string $lang): array

@@ -56,7 +56,7 @@ function admin_header(string $title): void
         'goals.php' => 'أهدافنا',
         'values.php' => 'قيمنا',
         'services.php' => 'الخدمات',
-        'certificates.php' => 'الشهادات',
+        'certificates.php' => 'الاعتمادات',
         'branches.php' => 'الفروع',
         'gallery.php' => 'المعرض',
         'messages.php' => 'الرسائل',

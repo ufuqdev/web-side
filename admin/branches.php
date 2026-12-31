@@ -15,8 +15,15 @@ if (isset($_GET['edit'])) {
 }
 
 if (isset($_GET['delete'])) {
-    $pdo->prepare('DELETE FROM branches WHERE id = ?')->execute([(int) $_GET['delete']]);
-    flash_set('success', 'تم حذف الفرع');
+    $id = (int) $_GET['delete'];
+    $stmt = $pdo->prepare('SELECT * FROM branches WHERE id = ?');
+    $stmt->execute([$id]);
+    $branch = $stmt->fetch();
+    if ($branch) {
+        remember_deleted_branch($pdo, $branch);
+        $pdo->prepare('DELETE FROM branches WHERE id = ?')->execute([$id]);
+        flash_set('success', 'تم حذف الفرع');
+    }
     redirect(admin_url('branches.php'));
     exit;
 }

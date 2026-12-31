@@ -22,17 +22,17 @@ flash_show();
     <div class="card"><span>البنرات</span><strong><?= $stats['banners'] ?></strong></div>
     <div class="card"><span>العلامات</span><strong><?= $stats['brands'] ?></strong></div>
     <div class="card"><span>الخدمات</span><strong><?= $stats['services'] ?></strong></div>
-    <div class="card"><span>الشهادات</span><strong><?= $stats['certificates'] ?></strong></div>
+    <div class="card"><span>الاعتمادات</span><strong><?= $stats['certificates'] ?></strong></div>
     <div class="card"><span>الفروع</span><strong><?= $stats['branches'] ?></strong></div>
     <div class="card"><span>صور المعرض</span><strong><?= $stats['gallery'] ?></strong></div>
     <div class="card"><span>رسائل جديدة</span><strong><?= $stats['messages'] ?></strong></div>
 </div>
 <div class="panel">
     <h2>مرحباً بك</h2>
-    <p>من هنا يمكنك إدارة محتوى موقع أفق الحروف: البنرات، العلامات التجارية، الخدمات، الشهادات، الفروع، المعرض، وبيانات التواصل.</p>
+    <p>من هنا يمكنك إدارة محتوى موقع أفق الحروف: البنرات، العلامات التجارية، الخدمات، الاعتمادات، الفروع، المعرض، وبيانات التواصل.</p>
     <div class="actions" style="margin-top:1rem">
         <a class="btn btn-accent" href="banners.php">إدارة البنرات</a>
-        <a class="btn" href="certificates.php">إدارة الشهادات</a>
+        <a class="btn" href="certificates.php">إدارة الاعتمادات</a>
         <a class="btn" href="branches.php">إدارة الفروع</a>
         <a class="btn" href="messages.php">عرض الرسائل</a>
         <a class="btn btn-ghost" href="settings.php">إعدادات الموقع</a>

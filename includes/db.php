@@ -278,7 +278,8 @@ function sync_headquarters(PDO $pdo): void
     }
 
     $hqRow = $pdo->query("SELECT id FROM branches WHERE kind = 'hq' OR name_ar LIKE '%المقر الرئيسي%' OR name_en LIKE '%Head Office%' LIMIT 1")->fetch();
-    if (!$hqRow) {
+    $deletedKeys = deleted_branch_keys($pdo);
+    if (!$hqRow && empty($deletedKeys['hq'])) {
         $pdo->prepare('INSERT INTO branches (name_ar, name_en, address_ar, address_en, phone, lat, lng, sort_order, is_active, region_ar, region_en, city_ar, city_en, brand, maps_url, kind, source_key) VALUES (?,?,?,?,?,?,?,?,1,?,?,?,?,?,?,?,?)')
             ->execute([
                 'المقر الرئيسي — بريدة',

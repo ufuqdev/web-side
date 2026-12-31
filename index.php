@@ -429,11 +429,19 @@ require __DIR__ . '/includes/header.php';
         <div class="certs-grid reveal-stagger">
             <?php foreach ($certificates as $certificate): ?>
                 <article class="cert-card">
+                    <?php
+                    $certTitle = field($certificate, 'title');
+                    $certDescription = field($certificate, 'description');
+                    ?>
                     <?php if (!empty($certificate['image'])): ?>
-                        <img src="<?= e(upload_url($certificate['image'])) ?>" alt="<?= e(field($certificate, 'description') ?: field($certificate, 'title')) ?>">
+                        <img src="<?= e(upload_url($certificate['image'])) ?>" alt="<?= e($certDescription ?: $certTitle) ?>">
                     <?php endif; ?>
-                    <h3><?= e(field($certificate, 'title')) ?></h3>
-                    <p><?= e(field($certificate, 'description')) ?></p>
+                    <?php if ($certTitle !== ''): ?>
+                        <h3><?= e($certTitle) ?></h3>
+                    <?php endif; ?>
+                    <?php if ($certDescription !== ''): ?>
+                        <p><?= e($certDescription) ?></p>
+                    <?php endif; ?>
                 </article>
             <?php endforeach; ?>
         </div>
