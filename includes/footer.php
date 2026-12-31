@@ -7,9 +7,12 @@ $year = '2027';
 <footer class="site-footer">
     <div class="footer-bottom">
         <div class="container">
-            <nav class="footer-links" aria-label="<?= e($lang === 'ar' ? 'روابط قانونية' : 'Legal links') ?>">
+            <nav class="footer-links" aria-label="<?= e($lang === 'ar' ? 'روابط التذييل' : 'Footer links') ?>">
                 <a href="<?= e(url('privacy.php')) ?>"><?= e(t('footer_privacy')) ?></a>
+                <span class="footer-sep" aria-hidden="true">|</span>
                 <a href="<?= e(url('policies.php')) ?>"><?= e(t('footer_terms')) ?></a>
+                <span class="footer-sep" aria-hidden="true">|</span>
+                <a href="<?= e(page_section_url('contact')) ?>"><?= e(t('footer_contact')) ?></a>
             </nav>
             <p>&copy; <?= e($year) ?> <?= e($siteName) ?>. <?= e(t('rights')) ?>.</p>
         </div>
