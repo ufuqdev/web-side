@@ -1073,9 +1073,14 @@ a.brand-item { cursor: pointer; }
 
 .service-item {
   position: relative;
-  padding: 2.1rem 1.85rem 2.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: 1.7rem 1.6rem 1.8rem;
   background: #fff;
   border: 1px solid rgba(36, 36, 36, 0.07);
+  border-radius: 0.9rem;
+  overflow: hidden;
   box-shadow: 0 14px 34px rgba(36, 36, 36, 0.05);
   transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
@@ -1101,8 +1106,13 @@ a.brand-item { cursor: pointer; }
 
 .service-item:hover::before { transform: scaleY(1); }
 
+.service-copy {
+  min-width: 0;
+  padding-top: 0.2rem;
+}
+
 .service-item h3 {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.55rem;
   font-size: 1.4rem;
 }
 
@@ -1113,7 +1123,32 @@ a.brand-item { cursor: pointer; }
   font-size: 0.98rem;
 }
 
-.service-icon { display: none; }
+.service-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 5.35rem;
+  height: 5.35rem;
+  border-radius: 1.05rem;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.92), transparent 54%),
+    #e7e7e7;
+  box-shadow: inset 0 0 0 1px rgba(36, 36, 36, 0.06);
+  transition: transform 0.35s var(--ease), background 0.35s var(--ease);
+}
+
+.service-icon img {
+  width: 3.35rem;
+  height: 3.35rem;
+  object-fit: contain;
+}
+
+.service-item:hover .service-icon {
+  transform: translateY(-3px);
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.95), transparent 52%),
+    #e4e4e4;
+}
 
 /* Location / branches — card shell matches the contact section */
 .anchor-alias {
@@ -2386,6 +2421,8 @@ body.brand-page .branch-filter:hover {
   .lang-switch { margin: 0.9rem 0 0; width: fit-content; }
 
   .services-grid { grid-template-columns: 1fr; }
+  .service-icon { width: 4.6rem; height: 4.6rem; }
+  .service-icon img { width: 2.85rem; height: 2.85rem; }
   .certs-grid { max-width: 520px; }
   .cert-card {
     flex-basis: calc((100% - 0.65rem) / 2);

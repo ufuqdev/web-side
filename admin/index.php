@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png?v=corners">
     <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=corners">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/admin.css?v=ink-242424">
+    <link rel="stylesheet" href="../assets/css/admin.css?v=service-icons">
 </head>
 <body class="login-page">
     <div class="login-box">

@@ -44,7 +44,7 @@ function admin_header(string $title): void
     echo '<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=corners">';
     echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
     echo '<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">';
-    echo '<link rel="stylesheet" href="../assets/css/admin.css?v=ink-242424">';
+    echo '<link rel="stylesheet" href="../assets/css/admin.css?v=service-icons">';
     echo '</head><body class="admin-body"><aside class="admin-sidebar">';
     echo '<div class="admin-brand"><img src="../assets/img/logo-white.png" alt="UFUQ"><span>لوحة التحكم</span></div>';
     echo '<nav>';

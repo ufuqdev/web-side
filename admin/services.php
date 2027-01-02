@@ -6,7 +6,7 @@ require_admin();
 
 $pdo = db();
 $edit = null;
-$icons = ['layers', 'megaphone', 'palette', 'compass', 'spark'];
+$icons = service_icon_choices();
 
 if (isset($_GET['edit'])) {
     $stmt = $pdo->prepare('SELECT * FROM services WHERE id = ?');
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         trim((string) ($_POST['title_en'] ?? '')),
         trim((string) ($_POST['description_ar'] ?? '')),
         trim((string) ($_POST['description_en'] ?? '')),
-        trim((string) ($_POST['icon'] ?? 'spark')),
+        isset($icons[trim((string) ($_POST['icon'] ?? ''))]) ? trim((string) $_POST['icon']) : 'spark',
         (int) ($_POST['sort_order'] ?? 0),
         isset($_POST['is_active']) ? 1 : 0,
     ];
@@ -59,8 +59,8 @@ flash_show();
         <label class="full">الوصف English<textarea name="description_en" rows="3"><?= e($edit['description_en'] ?? '') ?></textarea></label>
         <label>الأيقونة
             <select name="icon">
-                <?php foreach ($icons as $icon): ?>
-                    <option value="<?= e($icon) ?>" <?= ($edit['icon'] ?? '') === $icon ? 'selected' : '' ?>><?= e($icon) ?></option>
+                <?php foreach ($icons as $icon => $label): ?>
+                    <option value="<?= e($icon) ?>" <?= service_icon_key($edit ?? ['icon' => 'spark']) === $icon ? 'selected' : '' ?>><?= e($label) ?></option>
                 <?php endforeach; ?>
             </select>
         </label>
@@ -81,7 +81,12 @@ flash_show();
             <?php foreach ($rows as $row): ?>
                 <tr>
                     <td><?= e($row['title_ar'] ?: $row['title_en']) ?></td>
-                    <td><?= e($row['icon']) ?></td>
+                    <td>
+                        <span class="service-icon-preview">
+                            <img src="<?= e('../' . ltrim(service_icon_src($row), '/')) ?>" alt="">
+                        </span>
+                        <?= e($icons[service_icon_key($row)] ?? service_icon_key($row)) ?>
+                    </td>
                     <td><?= (int) $row['sort_order'] ?></td>
                     <td><span class="badge <?= $row['is_active'] ? 'badge-on' : 'badge-off' ?>"><?= $row['is_active'] ? 'نشط' : 'موقوف' ?></span></td>
                     <td class="actions">

@@ -137,6 +137,7 @@ function init_database(): void
     sync_brand_pages($pdo);
     ensure_wholesale_brands($pdo);
     ensure_wholesale_contacts($pdo);
+    ensure_service_icons($pdo);
 
     sync_headquarters($pdo);
     sync_meltwater_branches($pdo);

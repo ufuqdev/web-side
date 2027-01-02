@@ -168,8 +168,13 @@ require __DIR__ . '/includes/header.php';
         <div class="services-grid reveal-stagger">
             <?php foreach ($services as $service): ?>
                 <article class="service-item">
-                    <h3><?= e(field($service, 'title')) ?></h3>
-                    <p><?= e(field($service, 'description')) ?></p>
+                    <span class="service-icon" aria-hidden="true">
+                        <img src="<?= e(service_icon_src($service)) ?>" alt="">
+                    </span>
+                    <div class="service-copy">
+                        <h3><?= e(field($service, 'title')) ?></h3>
+                        <p><?= e(field($service, 'description')) ?></p>
+                    </div>
                 </article>
             <?php endforeach; ?>
         </div>

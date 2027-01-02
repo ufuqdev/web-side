@@ -228,5 +228,6 @@ function handle_uploads(string $field, string $subdir = ''): array
     return $saved;
 }
 
+require_once __DIR__ . '/services.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/i18n.php';
